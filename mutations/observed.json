@@ -1,0 +1,240 @@
+{
+  "ranAt": "2027-01-01T15:20:45.869Z",
+  "baselineBundle": "e498cea631342d9af62c88865fe16648",
+  "restoredBundleMatches": true,
+  "killed": 21,
+  "total": 21,
+  "records": [
+    {
+      "id": "M01",
+      "what": "MILENAGE rotations r3 and r4 swapped",
+      "file": "src/aka/milenage.ts",
+      "owner": "npx vitest run -t \"every function of all 20 test sets\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/aka/aka.test.ts > MILENAGE (TS 35.206) > every function of all 20 test sets (TS 35.208, Set 2 from TS 35.207) and OPc from OP"
+    },
+    {
+      "id": "M02",
+      "what": "MILENAGE constant c5 one bit off",
+      "file": "src/aka/milenage.ts",
+      "owner": "npx vitest run -t \"every function of all 20 test sets\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/aka/aka.test.ts > MILENAGE (TS 35.206) > every function of all 20 test sets (TS 35.208, Set 2 from TS 35.207) and OPc from OP"
+    },
+    {
+      "id": "M03",
+      "what": "OPc computed from an encryption of zero instead of OP",
+      "file": "src/aka/milenage.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"MILENAGE: every output re-derived with node:crypto AES\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:47:3 › displayed claims › MILENAGE: every output re-derived with node:crypto AES for three test sets; a flipped key bit changes all seven (5.5s)"
+    },
+    {
+      "id": "M04",
+      "what": "f5 taken from the low bytes of OUT2",
+      "file": "src/aka/milenage.ts",
+      "owner": "npx vitest run -t \"every function of all 20 test sets\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/aka/aka.test.ts > MILENAGE (TS 35.206) > every function of all 20 test sets (TS 35.208, Set 2 from TS 35.207) and OPc from OP"
+    },
+    {
+      "id": "M05",
+      "what": "KDF length field written as one byte",
+      "file": "src/aka/kdf.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"one authentication: every KDF string rebuilt\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:77:3 › displayed claims › one authentication: every KDF string rebuilt and every key recomputed with node:crypto; both sides agree; K_SEAF reaches the SEAF in step 12 (1.2s)"
+    },
+    {
+      "id": "M06",
+      "what": "RES* taken from the left (most significant) half",
+      "file": "src/aka/kdf.ts",
+      "owner": "npx vitest run -t \"K_AUSF, XRES\\\\*, HXRES\\\\*, K_SEAF, K_AMF\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/aka/aka.test.ts > The 3GPP KDF (TS 33.220 B.2.0) and the 5G derivations (TS 33.501 Annex A) > K_AUSF, XRES*, HXRES*, K_SEAF, K_AMF for network A, and XRES*, K_SEAF for network B (brief D)"
+    },
+    {
+      "id": "M07",
+      "what": "HXRES* hashed over XRES* alone, without RAND",
+      "file": "src/aka/kdf.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"one authentication: every KDF string rebuilt\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:77:3 › displayed claims › one authentication: every KDF string rebuilt and every key recomputed with node:crypto; both sides agree; K_SEAF reaches the SEAF in step 12 (1.2s)"
+    },
+    {
+      "id": "M08",
+      "what": "the SEAF compares empty prefixes of HRES* and HXRES*",
+      "file": "src/aka/protocol.ts",
+      "owner": "npx vitest run -t \"FAIL-CLOSED: RES\\\\* altered in transit\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "× FAIL-CLOSED: RES* altered in transit is refused by the SEAF and the AUSF, and no K_SEAF is released (V15.2.0) 15ms"
+    },
+    {
+      "id": "M09",
+      "what": "the USIM accepts any MAC (shown on the page)",
+      "file": "src/aka/usim.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"sequence numbers: every event re-judged\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:126:3 › displayed claims › sequence numbers: every event re-judged from the raw data with node:crypto MILENAGE and the Annex C rules (1.5s)"
+    },
+    {
+      "id": "M10",
+      "what": "freshness tested with ≥ instead of >: a replay of the same SEQ passes judge()",
+      "file": "src/aka/sqn.ts",
+      "owner": "npx vitest run -t \"accepts Test Set 19’s AUTN once\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/aka/aka.test.ts > The USIM (TS 33.102 §6.3.3, Annex C) > accepts Test Set 19’s AUTN once, then refuses the replay with a synchronisation failure"
+    },
+    {
+      "id": "M11",
+      "what": "the Δ limit squared: large jumps accepted",
+      "file": "src/aka/sqn.ts",
+      "owner": "npx vitest run -t \"FAIL-CLOSED: a jump above Δ\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "× FAIL-CLOSED: a jump above Δ, and an old value under an age limit, are synchronisation failures 13ms"
+    },
+    {
+      "id": "M12",
+      "what": "AUTS concealed with f5 instead of f5* (shown on the page)",
+      "file": "src/aka/resync.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"linked by a failure: every AUTS verifies\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:241:3 › displayed claims › linked by a failure: every AUTS verifies under its phone’s key, every XOR is recomputed, and the rule names Ada alone (741ms)"
+    },
+    {
+      "id": "M13",
+      "what": "the home network accepts an AUTS whose MAC-S does not verify",
+      "file": "src/aka/resync.ts",
+      "owner": "npx vitest run -t \"the home network recovers SQN_MS and verifies MAC-S\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/aka/aka.test.ts > AUTS and resynchronisation (TS 33.102 §6.3.3, §6.3.5) > the home network recovers SQN_MS and verifies MAC-S; a corrupted MAC-S is refused, and so is the wrong concealment"
+    },
+    {
+      "id": "M14",
+      "what": "the lab’s f5** ignores MAC-S (shown on the page)",
+      "file": "src/aka/resync.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"linked by a failure: every AUTS verifies\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:241:3 › displayed claims › linked by a failure: every AUTS verifies under its phone’s key, every XOR is recomputed, and the rule names Ada alone (955ms)"
+    },
+    {
+      "id": "M15",
+      "what": "the linking rule accepts any XOR (every phone called Ada)",
+      "file": "src/aka/resync.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"linked by a failure: every AUTS verifies\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:241:3 › displayed claims › linked by a failure: every AUTS verifies under its phone’s key, every XOR is recomputed, and the rule names Ada alone (868ms)"
+    },
+    {
+      "id": "M16",
+      "what": "Algorithm 1 reads bit i of δ_i instead of bit i + 1",
+      "file": "src/aka/resync.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"the counter attack: Algorithm 1 redone\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:275:3 › displayed claims › the counter attack: Algorithm 1 redone from the published AUTS tokens gives X’s low bits and the number of calls (750ms)"
+    },
+    {
+      "id": "M17",
+      "what": "K_SEAF handed to the SEAF in step 5 in every version (shown on the page)",
+      "file": "src/aka/protocol.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"one authentication: every KDF string rebuilt\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:77:3 › displayed claims › one authentication: every KDF string rebuilt and every key recomputed with node:crypto; both sides agree; K_SEAF reaches the SEAF in step 12 (6.1s)"
+    },
+    {
+      "id": "M18",
+      "what": "the MILENAGE table shows a truncated computed value (display)",
+      "file": "src/ui/milenagePanel.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"MILENAGE: every output re-derived with node:crypto AES\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:47:3 › displayed claims › MILENAGE: every output re-derived with node:crypto AES for three test sets; a flipped key bit changes all seven (5.6s)"
+    },
+    {
+      "id": "M19",
+      "what": "negative-claim statement removed from the fixture (§4.1d bite, assertion 3)",
+      "file": "src/ui/snnPanel.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"the negative claim: the phone accepts network B’s challenge\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:193:3 › displayed claims › the negative claim: the phone accepts network B’s challenge in network A with every check green, and says so (5.7s)"
+    },
+    {
+      "id": "M20",
+      "what": "a check inside the fixture not enforced: the separation bit (§4.1d bite, assertion 2)",
+      "file": "src/aka/protocol.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"the negative claim: the phone accepts network B’s challenge\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:193:3 › displayed claims › the negative claim: the phone accepts network B’s challenge in network A with every check green, and says so (5.7s)"
+    },
+    {
+      "id": "M21",
+      "what": "gate bite: muted text token darkened below 4.5:1",
+      "file": "src/style.css",
+      "owner": "npx playwright test --project=a11y --retries=0 -g \"dark theme$\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [a11y] › e2e/a11y.spec.ts:25:3 › no WCAG A/AA violations in dark theme (2.0s)"
+    }
+  ]
+}

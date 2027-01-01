@@ -27,4 +27,4 @@ The construction has no failure code to raise at that moment: nothing the USIM r
 
 ## Mutations
 
-`scripts/mutate.mjs`: see `mutations/observed.json`. `mutations/check-student-challenge.mjs`: see `docs/evidence/student-challenge-mutations.json`.
+`scripts/mutate.mjs`: 21 of 21 killed (`mutations/observed.json`). `mutations/check-student-challenge.mjs`: 12 of 12 killed (`docs/evidence/student-challenge-mutations.json`).

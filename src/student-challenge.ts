@@ -143,7 +143,7 @@ export function mountLinkChallenge(panel: HTMLElement): void {
     goal: 'Replay a captured 5G challenge and write a Python program that tells whether the phone in your cell is the subscriber you are tracking — then find the failure format that stops you.',
     heading: 'Challenge',
     kicker: 'STUDENT-WRITTEN PYTHON',
-    intro: 'A phone refuses a challenge it has already used, and the refusal travels over the air. You captured one challenge the target accepted and recorded the target refusing it. Replay it to the phone in your cell and read its refusal. Four exercises change what a refusal carries, from the Release 15 format to one the specification suggests as a fix.',
+    intro: 'A phone refuses a challenge it has already used, and the refusal travels over the air. You captured one challenge the target accepted and recorded the target refusing it. Replay it to the phone in your cell and read its refusal. Four exercises change what a refusal carries, from the Release 15 format to this lab’s version of a fix the specification suggests.',
     rules: `Your program may call oracle.recorded() up to 4 times and oracle.replay() up to ${MAX_REPLAYS} times, with no arguments, and must return 0 or 1. You win when the answer matches the hidden bit. A call over the limit, an argument, an answer that is not 0 or 1, an error or a timeout stops the whole batch.`,
     runtimeHint: 'Each game runs your program again from the start, with new subscribers and keys. Python runs in a separate worker. A game that takes longer than 4 seconds stops the worker; the next Run starts a new one.',
     traceHint: 'The record shows, for each game, what the phone sent back to your replays.',
