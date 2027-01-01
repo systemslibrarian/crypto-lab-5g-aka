@@ -1,6 +1,6 @@
 {
-  "ranAt": "2027-01-01T15:20:45.869Z",
-  "baselineBundle": "e498cea631342d9af62c88865fe16648",
+  "ranAt": "2027-01-01T15:33:49.271Z",
+  "baselineBundle": "db44844b4583694844c916eac6da4a0b",
   "restoredBundleMatches": true,
   "killed": 21,
   "total": 21,
@@ -36,7 +36,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:47:3 › displayed claims › MILENAGE: every output re-derived with node:crypto AES for three test sets; a flipped key bit changes all seven (5.5s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:47:3 › displayed claims › MILENAGE: every output re-derived with node:crypto AES for three test sets; a flipped key bit changes all seven (5.7s)"
     },
     {
       "id": "M04",
@@ -80,7 +80,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:77:3 › displayed claims › one authentication: every KDF string rebuilt and every key recomputed with node:crypto; both sides agree; K_SEAF reaches the SEAF in step 12 (1.2s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:77:3 › displayed claims › one authentication: every KDF string rebuilt and every key recomputed with node:crypto; both sides agree; K_SEAF reaches the SEAF in step 12 (1.3s)"
     },
     {
       "id": "M08",
@@ -91,7 +91,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "× FAIL-CLOSED: RES* altered in transit is refused by the SEAF and the AUSF, and no K_SEAF is released (V15.2.0) 15ms"
+      "evidence": "× FAIL-CLOSED: RES* altered in transit is refused by the SEAF and the AUSF, and no K_SEAF is released (V15.2.0) 23ms"
     },
     {
       "id": "M09",
@@ -124,7 +124,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "× FAIL-CLOSED: a jump above Δ, and an old value under an age limit, are synchronisation failures 13ms"
+      "evidence": "× FAIL-CLOSED: a jump above Δ, and an old value under an age limit, are synchronisation failures 12ms"
     },
     {
       "id": "M12",
@@ -135,7 +135,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:241:3 › displayed claims › linked by a failure: every AUTS verifies under its phone’s key, every XOR is recomputed, and the rule names Ada alone (741ms)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:241:3 › displayed claims › linked by a failure: every AUTS verifies under its phone’s key, every XOR is recomputed, and the rule names Ada alone (825ms)"
     },
     {
       "id": "M13",
@@ -157,7 +157,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:241:3 › displayed claims › linked by a failure: every AUTS verifies under its phone’s key, every XOR is recomputed, and the rule names Ada alone (955ms)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:241:3 › displayed claims › linked by a failure: every AUTS verifies under its phone’s key, every XOR is recomputed, and the rule names Ada alone (1.1s)"
     },
     {
       "id": "M15",
@@ -168,7 +168,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:241:3 › displayed claims › linked by a failure: every AUTS verifies under its phone’s key, every XOR is recomputed, and the rule names Ada alone (868ms)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:241:3 › displayed claims › linked by a failure: every AUTS verifies under its phone’s key, every XOR is recomputed, and the rule names Ada alone (899ms)"
     },
     {
       "id": "M16",
@@ -179,7 +179,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:275:3 › displayed claims › the counter attack: Algorithm 1 redone from the published AUTS tokens gives X’s low bits and the number of calls (750ms)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:275:3 › displayed claims › the counter attack: Algorithm 1 redone from the published AUTS tokens gives X’s low bits and the number of calls (718ms)"
     },
     {
       "id": "M17",
@@ -190,7 +190,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:77:3 › displayed claims › one authentication: every KDF string rebuilt and every key recomputed with node:crypto; both sides agree; K_SEAF reaches the SEAF in step 12 (6.1s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:77:3 › displayed claims › one authentication: every KDF string rebuilt and every key recomputed with node:crypto; both sides agree; K_SEAF reaches the SEAF in step 12 (6.2s)"
     },
     {
       "id": "M18",
@@ -201,7 +201,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:47:3 › displayed claims › MILENAGE: every output re-derived with node:crypto AES for three test sets; a flipped key bit changes all seven (5.6s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:47:3 › displayed claims › MILENAGE: every output re-derived with node:crypto AES for three test sets; a flipped key bit changes all seven (5.8s)"
     },
     {
       "id": "M19",
@@ -223,7 +223,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:193:3 › displayed claims › the negative claim: the phone accepts network B’s challenge in network A with every check green, and says so (5.7s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:193:3 › displayed claims › the negative claim: the phone accepts network B’s challenge in network A with every check green, and says so (5.8s)"
     },
     {
       "id": "M21",
@@ -234,7 +234,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [a11y] › e2e/a11y.spec.ts:25:3 › no WCAG A/AA violations in dark theme (2.0s)"
+      "evidence": "✘  1 [a11y] › e2e/a11y.spec.ts:25:3 › no WCAG A/AA violations in dark theme (2.7s)"
     }
   ]
 }
