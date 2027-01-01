@@ -1,0 +1,97 @@
+[
+  {
+    "label": "MILENAGE",
+    "citation": "3GPP, “Specification of the MILENAGE algorithm set: An example algorithm set for the 3GPP authentication and key generation functions f1, f1*, f2, f3, f4, f5 and f5*; Document 2: Algorithm specification,” TS 35.206 V19.0.0 (Release 19), October 2025.",
+    "doi": null,
+    "officialSource": "https://www.3gpp.org/ftp/Specs/archive/35_series/35.206/35206-j00.zip",
+    "linkLabel": "3GPP TS 35.206 V19.0.0",
+    "noDoiReason": "A 3GPP Technical Specification has no DOI; the link is the file in the 3GPP specification archive for exactly this version.",
+    "catalogId": null,
+    "checkedUtc": "2027-01-01",
+    "note": "MILENAGE: Clause 4.1 defines the whole algorithm set on one page: OPc, TEMP, the five rotated and constant-XORed encryptions, and which bits of OUT1 to OUT5 are f1, f1*, f2, f3, f4, f5 and f5*."
+  },
+  {
+    "label": "MILENAGE test sets",
+    "citation": "3GPP, “Specification of the MILENAGE algorithm set … Document 4: Design conformance test data,” TS 35.208 V19.0.0 (Release 19), October 2025.",
+    "doi": null,
+    "officialSource": "https://www.3gpp.org/ftp/Specs/archive/35_series/35.208/35208-j00.zip",
+    "linkLabel": "3GPP TS 35.208 V19.0.0",
+    "noDoiReason": "A 3GPP Technical Specification has no DOI; the link is the file in the 3GPP specification archive for exactly this version.",
+    "catalogId": null,
+    "checkedUtc": "2027-01-01",
+    "note": "MILENAGE: Twenty test sets with every function’s output, and twenty for the block cipher alone. Its Test Set 2 repeats Set 1; the real Set 2 is in the implementers’ test data, TS 35.207, with the intermediate values."
+  },
+  {
+    "label": "The block cipher",
+    "citation": "National Institute of Standards and Technology, “Advanced Encryption Standard (AES),” FIPS 197, November 26, 2001, updated May 9, 2023 (FIPS 197-upd1).",
+    "doi": "10.6028/NIST.FIPS.197-upd1",
+    "catalogId": "CL11485",
+    "checkedUtc": "2027-01-01",
+    "note": "MILENAGE: AES-128, the block cipher E_K that MILENAGE names as its kernel; Appendix C.1 is the check the page runs first."
+  },
+  {
+    "label": "5G AKA",
+    "citation": "3GPP, “Security architecture and procedures for 5G system,” TS 33.501 V15.20.0 (Release 15), June 2026.",
+    "doi": null,
+    "officialSource": "https://www.3gpp.org/ftp/Specs/archive/33_series/33.501/33501-fk0.zip",
+    "linkLabel": "3GPP TS 33.501 V15.20.0",
+    "noDoiReason": "A 3GPP Technical Specification has no DOI; the link is the file in the 3GPP specification archive for exactly this version.",
+    "catalogId": null,
+    "checkedUtc": "2027-01-01",
+    "note": "One authentication: Clause 6.1.3.2 lists the twelve steps this exhibit walks, and Annex A gives each derivation’s FC value and inputs: K_AUSF (A.2), RES* (A.4), HRES* (A.5), K_SEAF (A.6), K_AMF (A.7). Version 15.1.0 of the same clause still sent K_SEAF with the challenge. The serving network name: Clause 6.1.1.4: the serving network name binds the anchor key and RES* to the serving network. AUTN, checked in step 7, does not contain it."
+  },
+  {
+    "label": "The KDF",
+    "citation": "3GPP, “Generic Authentication Architecture (GAA); Generic Bootstrapping Architecture (GBA),” TS 33.220 V19.1.0 (Release 19), January 2026, Annex B.",
+    "doi": null,
+    "officialSource": "https://www.3gpp.org/ftp/Specs/archive/33_series/33.220/33220-j10.zip",
+    "linkLabel": "3GPP TS 33.220 V19.1.0",
+    "noDoiReason": "A 3GPP Technical Specification has no DOI; the link is the file in the 3GPP specification archive for exactly this version.",
+    "catalogId": null,
+    "checkedUtc": "2027-01-01",
+    "note": "One authentication: Annex B.2.0: the string S = FC, then each parameter followed by its two-byte length, and the derived key HMAC-SHA-256(Key, S)."
+  },
+  {
+    "label": "Published KDF vectors",
+    "citation": "J. Arkko, V. Lehtovirta, V. Torvinen and P. Eronen, “Improved Extensible Authentication Protocol Method for 3GPP Mobile Network Authentication and Key Agreement (EAP-AKA′),” RFC 9048, October 2021.",
+    "doi": "10.17487/RFC9048",
+    "catalogId": null,
+    "checkedUtc": "2027-01-01",
+    "note": "One authentication: Appendix D runs MILENAGE Test Set 19 and derives CK′ and IK′ through the same KDF: published values the page’s KDF code reproduces before it derives any 5G key."
+  },
+  {
+    "label": "A formal analysis",
+    "citation": "David Basin, Jannik Dreier, Lucca Hirschi, Saša Radomirovic, Ralf Sasse and Vincent Stettler, “A Formal Analysis of 5G Authentication,” ACM CCS 2018, pp. 1383–1396.",
+    "doi": "10.1145/3243734.3243846",
+    "catalogId": "CL10452",
+    "checkedUtc": "2027-01-01",
+    "note": "One authentication: A Tamarin model of 5G AKA. Section 5.2.1 shows that when K_SEAF and the SUPI reach the serving network in different messages, it can pair a key with the wrong subscriber unless its channel to the home network is binding. The serving network name: Section 5.2.2: before key confirmation the subscriber has no agreement with the serving network; section 5.3.3 proposes putting the serving network name inside the MAC, or a key-confirmation message from the serving network. Neither is standardised. Linked by a failure: Section 5.2.3 finds the failure-message traceability attack automatically in 5G AKA."
+  },
+  {
+    "label": "Sequence numbers and AUTS",
+    "citation": "3GPP, “3G security; Security architecture,” TS 33.102 V19.1.0 (Release 19), June 2025.",
+    "doi": null,
+    "officialSource": "https://www.3gpp.org/ftp/Specs/archive/33_series/33.102/33102-j10.zip",
+    "linkLabel": "3GPP TS 33.102 V19.1.0",
+    "noDoiReason": "A 3GPP Technical Specification has no DOI; the link is the file in the 3GPP specification archive for exactly this version.",
+    "catalogId": null,
+    "checkedUtc": "2027-01-01",
+    "note": "Sequence numbers: Clause 6.3.3 gives the USIM’s order of checks and AUTS; clause 6.3.5 the home network’s resynchronisation; Annex C the SEQ and IND split, the 32-entry array, the limit Δ and the optional age limit. Linked by a failure: Annex J, informative since version 17: an f5** that also takes MAC-S, so that the mask changes whenever SQN does. MILENAGE defines none; the lab’s instantiation is labelled as its own."
+  },
+  {
+    "label": "Failure messages that link",
+    "citation": "Myrto Arapinis, Loretta Ilaria Mancini, Eike Ritter and Mark Ryan, “Formal Analysis of UMTS Privacy,” arXiv:1109.2066, 2011.",
+    "doi": "10.48550/arXiv.1109.2066",
+    "catalogId": null,
+    "checkedUtc": "2027-01-01",
+    "note": "Linked by a failure: Replaying an old challenge makes the owner answer with a synchronisation failure and everyone else with a MAC failure. Their fix sends one error message for both; it was verified in a model without the XOR function. Challenge: The Rel-15 exercise: the failure cause alone names the phone."
+  },
+  {
+    "label": "The XOR in AUTS",
+    "citation": "Ravishankar Borgaonkar, Lucca Hirschi, Shinjo Park and Altaf Shaik, “New Privacy Threat on 3G, 4G, and Upcoming 5G AKA Protocols,” Proceedings on Privacy Enhancing Technologies 2019(3), pp. 108–127.",
+    "doi": "10.2478/popets-2019-0039",
+    "catalogId": "EP2018-1175",
+    "checkedUtc": "2027-01-01",
+    "note": "Linked by a failure: The concealed SQN in AUTS is SQN XOR f5*(K, RAND), so two refusals of one RAND XOR to SQN XOR SQN. Section 3.2 turns that into the counter’s low bits (Algorithm 1), section 4.3 into linking that survives merged failure messages. Challenge: The linking attack the merged-format exercise runs, and the limit of their own fix when the counter has not moved."
+  }
+]

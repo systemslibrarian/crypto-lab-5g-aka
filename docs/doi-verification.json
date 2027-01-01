@@ -1,0 +1,143 @@
+{
+  "checkedUtc": "2027-01-01",
+  "scope": "Every source in src/reading.json: each DOI resolves in OpenAlex (and Crossref or DataCite) with the cited title, authors and year; each 3GPP specification was downloaded from the 3GPP archive at the exact version linked. No change to cryptographic code.",
+  "records": [
+    {
+      "officialSource": "https://www.3gpp.org/ftp/Specs/archive/35_series/35.206/35206-j00.zip",
+      "linkLabel": "3GPP TS 35.206 V19.0.0",
+      "citation": "3GPP, “Specification of the MILENAGE algorithm set: An example algorithm set for the 3GPP authentication and key generation functions f1, f1*, f2, f3, f4, f5 and f5*; Document 2: Algorithm specification,” TS 35.206 V19.0.0 (Release 19), October 2025.",
+      "noDoiReason": "A 3GPP Technical Specification has no DOI; the link is the file in the 3GPP specification archive for exactly this version.",
+      "verification": "Downloaded from the 3GPP archive on 2027-01-01; version, date and title read from the document cover page.",
+      "checkedUtc": "2027-01-01"
+    },
+    {
+      "officialSource": "https://www.3gpp.org/ftp/Specs/archive/35_series/35.208/35208-j00.zip",
+      "linkLabel": "3GPP TS 35.208 V19.0.0",
+      "citation": "3GPP, “Specification of the MILENAGE algorithm set … Document 4: Design conformance test data,” TS 35.208 V19.0.0 (Release 19), October 2025.",
+      "noDoiReason": "A 3GPP Technical Specification has no DOI; the link is the file in the 3GPP specification archive for exactly this version.",
+      "verification": "Downloaded from the 3GPP archive on 2027-01-01; version, date and title read from the document cover page.",
+      "checkedUtc": "2027-01-01"
+    },
+    {
+      "doi": "10.6028/NIST.FIPS.197-upd1",
+      "title": "Advanced Encryption Standard (AES)",
+      "authors": [],
+      "year": 2001,
+      "openalexId": "W4238341678",
+      "venue": null,
+      "pages": null,
+      "catalogId": "CL11485",
+      "catalogNote": "In the Master Catalog as CL11485.",
+      "citation": "National Institute of Standards and Technology, “Advanced Encryption Standard (AES),” FIPS 197, November 26, 2001, updated May 9, 2023 (FIPS 197-upd1).",
+      "metadataSource": "https://api.openalex.org/works/doi:10.6028/NIST.FIPS.197-upd1",
+      "checkedUtc": "2027-01-01",
+      "note": "OpenAlex files the upd1 DOI under the 2001 original; the citation gives both dates."
+    },
+    {
+      "officialSource": "https://www.3gpp.org/ftp/Specs/archive/33_series/33.501/33501-fk0.zip",
+      "linkLabel": "3GPP TS 33.501 V15.20.0",
+      "citation": "3GPP, “Security architecture and procedures for 5G system,” TS 33.501 V15.20.0 (Release 15), June 2026.",
+      "noDoiReason": "A 3GPP Technical Specification has no DOI; the link is the file in the 3GPP specification archive for exactly this version.",
+      "verification": "Downloaded from the 3GPP archive on 2027-01-01; version, date and title read from the document cover page.",
+      "checkedUtc": "2027-01-01"
+    },
+    {
+      "officialSource": "https://www.3gpp.org/ftp/Specs/archive/33_series/33.220/33220-j10.zip",
+      "linkLabel": "3GPP TS 33.220 V19.1.0",
+      "citation": "3GPP, “Generic Authentication Architecture (GAA); Generic Bootstrapping Architecture (GBA),” TS 33.220 V19.1.0 (Release 19), January 2026, Annex B.",
+      "noDoiReason": "A 3GPP Technical Specification has no DOI; the link is the file in the 3GPP specification archive for exactly this version.",
+      "verification": "Downloaded from the 3GPP archive on 2027-01-01; version, date and title read from the document cover page.",
+      "checkedUtc": "2027-01-01"
+    },
+    {
+      "doi": "10.17487/RFC9048",
+      "title": "Improved Extensible Authentication Protocol Method for 3GPP Mobile Network Authentication and Key Agreement (EAP-AKA')",
+      "authors": [
+        "Jari Arkko",
+        "Vesa Lehtovirta",
+        "Vesa Torvinen",
+        "Pasi Eronen"
+      ],
+      "year": 2021,
+      "openalexId": "W2956236804",
+      "venue": null,
+      "pages": null,
+      "catalogId": null,
+      "catalogNote": "Not found in the Master Catalog (Drive title search, 2027-01-01).",
+      "citation": "J. Arkko, V. Lehtovirta, V. Torvinen and P. Eronen, “Improved Extensible Authentication Protocol Method for 3GPP Mobile Network Authentication and Key Agreement (EAP-AKA′),” RFC 9048, October 2021.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.17487/RFC9048",
+      "checkedUtc": "2027-01-01",
+      "note": "Appendix D Cases 1 and 2 reproduced by docs/reference/derive_5g_vectors.py and by the unit tests."
+    },
+    {
+      "doi": "10.1145/3243734.3243846",
+      "title": "A Formal Analysis of 5G Authentication",
+      "authors": [
+        "David A. Basin",
+        "Jannik Dreier",
+        "Lucca Hirschi",
+        "Saša Radomirović",
+        "Ralf Sasse",
+        "Vincent Stettler"
+      ],
+      "year": 2018,
+      "openalexId": "W2809727329",
+      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+      "pages": "1383-1396",
+      "catalogId": "CL10452",
+      "catalogNote": "In the Master Catalog as CL10452.",
+      "citation": "David Basin, Jannik Dreier, Lucca Hirschi, Saša Radomirovic, Ralf Sasse and Vincent Stettler, “A Formal Analysis of 5G Authentication,” ACM CCS 2018, pp. 1383–1396.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3243734.3243846",
+      "checkedUtc": "2027-01-01",
+      "note": "Crossref spells the fourth author Radomirovic; the citation follows Crossref. Read from arXiv:1806.10360v4."
+    },
+    {
+      "officialSource": "https://www.3gpp.org/ftp/Specs/archive/33_series/33.102/33102-j10.zip",
+      "linkLabel": "3GPP TS 33.102 V19.1.0",
+      "citation": "3GPP, “3G security; Security architecture,” TS 33.102 V19.1.0 (Release 19), June 2025.",
+      "noDoiReason": "A 3GPP Technical Specification has no DOI; the link is the file in the 3GPP specification archive for exactly this version.",
+      "verification": "Downloaded from the 3GPP archive on 2027-01-01; version, date and title read from the document cover page.",
+      "checkedUtc": "2027-01-01"
+    },
+    {
+      "doi": "10.48550/arXiv.1109.2066",
+      "title": "Formal Analysis of UMTS Privacy",
+      "authors": [
+        "Myrto Arapinis",
+        "Loretta Ilaria Mancini",
+        "Eike Ritter",
+        "Mark Dermot Ryan"
+      ],
+      "year": 2011,
+      "openalexId": "W2938178350",
+      "venue": "arXiv",
+      "pages": null,
+      "catalogId": null,
+      "catalogNote": "Not found in the Master Catalog (Drive title search, 2027-01-01).",
+      "citation": "Myrto Arapinis, Loretta Ilaria Mancini, Eike Ritter and Mark Ryan, “Formal Analysis of UMTS Privacy,” arXiv:1109.2066, 2011.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.48550/arXiv.1109.2066",
+      "checkedUtc": "2027-01-01",
+      "note": "A DataCite (arXiv) DOI; Crossref has no record. Authors as DataCite lists them. The published CCS 2012 version (doi:10.1145/2382196.2382221) could not be read from this session, so it is not cited."
+    },
+    {
+      "doi": "10.2478/popets-2019-0039",
+      "title": "New Privacy Threat on 3G, 4G, and Upcoming 5G AKA Protocols",
+      "authors": [
+        "Ravishankar Bhaskarrao Borgaonkar",
+        "Lucca Hirschi",
+        "Shinjo Park",
+        "Altaf Shaik"
+      ],
+      "year": 2019,
+      "openalexId": "W2906890170",
+      "venue": "Proceedings on Privacy Enhancing Technologies",
+      "pages": "108-127",
+      "catalogId": "EP2018-1175",
+      "catalogNote": "In the Master Catalog as EP2018-1175.",
+      "citation": "Ravishankar Borgaonkar, Lucca Hirschi, Shinjo Park and Altaf Shaik, “New Privacy Threat on 3G, 4G, and Upcoming 5G AKA Protocols,” Proceedings on Privacy Enhancing Technologies 2019(3), pp. 108–127.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.2478/popets-2019-0039",
+      "checkedUtc": "2027-01-01",
+      "note": "Crossref: PoPETs 2019(3), pp. 108-127. Read from the PoPETs open-access PDF; the Master Catalog copy is the ePrint version (EP2018-1175)."
+    }
+  ]
+}
