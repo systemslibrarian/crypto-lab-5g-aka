@@ -68,19 +68,27 @@ export function renderSnnPanel(root: HTMLElement): void {
   function continueRun(): void {
     const net = requested.value, ue = believed.value;
     const full = set19Run({ keyHandover: 'v15.2.0', networkSnn: net, ueSnn: ue });
+    const responseOk = full.outcome === 'authenticated';
+    const rows = [...full.steps.find((s) => s.n === 9)!.checks, ...full.steps.find((s) => s.n === 11)!.checks];
+    // The key comparison is computed only as what it is: a stand-in made after a verified response,
+    // or, after a rejected run, a hypothetical diagnostic for a message that is never sent.
     const seafKey = deriveKseaf(full.heAv.kausf, net).out; // the K_SEAF the AUSF holds for the requesting network
     const confirmSent = hmacSha256(seafKey, LABEL);
-    const confirmOk = full.me ? equalBytes(hmacSha256(full.me.kseaf, LABEL), confirmSent) : false;
-    const rows = [...full.steps.find((s) => s.n === 9)!.checks, ...full.steps.find((s) => s.n === 11)!.checks,
-      { key: 'key-confirmation', ok: confirmOk, enforced: true, text: confirmOk ? 'Key confirmation (stand-in): the network’s MAC under its K_SEAF verifies under the phone’s K_SEAF' : 'Key confirmation (stand-in): the network’s MAC under its K_SEAF fails under the phone’s K_SEAF — the two keys differ' }];
-    const ok = full.outcome === 'authenticated' && confirmOk;
+    const keysAgree = full.me ? equalBytes(hmacSha256(full.me.kseaf, LABEL), confirmSent) : false;
+    const keyBlock = responseOk
+      ? checkList('sn-key-checks', [{ key: 'key-confirmation', ok: keysAgree, enforced: true, text: keysAgree ? 'Key check (stand-in, after the response was verified): the network’s MAC under its K_SEAF verifies under the phone’s K_SEAF' : 'Key check (stand-in): the network’s MAC under its K_SEAF fails under the phone’s K_SEAF' }], 'The stand-in key check')
+      : h('p', { class: 'callout callout-caveat', id: 'sn-hypothetical', 'data-hypothetical': 'true' },
+          h('strong', {}, 'Hypothetical diagnostic, not a message. '),
+          `The run was already rejected at the SEAF, so no key-confirmation message is sent. Had one been computed, a MAC under the network’s K_SEAF would ${keysAgree ? 'verify' : 'fail'} under the phone’s K_SEAF: the two keys ${keysAgree ? 'agree' : 'differ'}.`);
+    const ok = responseOk && keysAgree;
     later.replaceChildren(
       h('h3', {}, 'Later in the run'),
       checkList('sn-later-checks', rows, 'The checks after the phone answers'),
-      ok ? verdict('pass', 'AUTHENTICATED — RES* AND K_SEAF AGREE, SO THE NETWORK NAMES AGREED.') : verdict('fail', 'REFUSED AT THE SEAF — THE PHONE’S RES* AND K_SEAF WERE COMPUTED UNDER ANOTHER NETWORK’S NAME.'),
-      h('p', { class: 'help' }, 'The key-confirmation row is a stand-in: an HMAC-SHA-256 under K_SEAF over a fixed label, in the spirit of Basin et al.’s second fix. In 5G the first message protected with keys below K_AMF — the NAS Security Mode Command — plays that role; this lab does not derive NAS keys.'),
+      ok ? verdict('pass', 'AKA RESPONSE VERIFIED — RES* MATCHED AT THE SEAF AND THE AUSF, SO THE NETWORK NAMES AGREED. NAS KEY CONFIRMATION IS NOT MODELLED.') : verdict('fail', 'REFUSED AT THE SEAF — THE PHONE’S RES* WAS COMPUTED UNDER ANOTHER NETWORK’S NAME. THE RUN ENDS HERE: NO LATER PROTECTED MESSAGE IS SENT.'),
+      keyBlock,
+      h('p', { class: 'help' }, 'The key check is a stand-in: an HMAC-SHA-256 under K_SEAF over a fixed label, in the spirit of Basin et al.’s second fix. In 5G the phone’s assurance about the serving network is implicit: TS 33.501 says it comes from the successful use of the keys afterwards, first in the NAS Security Mode Command, protected with keys below K_AMF. This lab does not derive NAS keys, so it shows response verification, not key confirmation.'),
     );
-    later.querySelector('.verdict')?.setAttribute('data-verdict', ok ? 'authenticated' : 'refused-later');
+    later.querySelector('.verdict')?.setAttribute('data-verdict', ok ? 'response-verified' : 'refused-later');
   }
   send.addEventListener('click', render);
   // A changed choice retires the old result; re-selecting the same value does not.

@@ -15,8 +15,14 @@ export const ARRAY_SIZE = 1 << IND_BITS; // a = 32 (C.3.2)
 export const DELTA = 2n ** 28n; // Δ (C.3.2)
 const SEQ_MAX = 2n ** 43n - 1n;
 
-export const makeSqn = (seq: bigint, ind: number): Bytes => fromBig((seq << BigInt(IND_BITS)) | BigInt(ind), 6);
+/** SQN = SEQ ‖ IND, 6 bytes. Refuses an IND outside 0…31 or a SEQ outside 0…2^43 − 1 (fail closed). */
+export const makeSqn = (seq: bigint, ind: number): Bytes => {
+  if (!Number.isInteger(ind) || ind < 0 || ind >= ARRAY_SIZE) throw new RangeError('IND is 5 bits: 0 to 31.');
+  if (seq < 0n || seq > SEQ_MAX) throw new RangeError('SEQ is 43 bits.');
+  return fromBig((seq << BigInt(IND_BITS)) | BigInt(ind), 6);
+};
 export const splitSqn = (sqn: Uint8Array): { seq: bigint; ind: number } => {
+  if (sqn.length !== 6) throw new RangeError('SQN is 6 bytes (48 bits).');
   const v = toBig(sqn);
   return { seq: v >> BigInt(IND_BITS), ind: Number(v & BigInt(ARRAY_SIZE - 1)) };
 };
@@ -69,7 +75,20 @@ export class HomeSqnCounter {
     this.seqHe += 1n;
     return makeSqn(this.seqHe, ind);
   }
-  /** §6.3.5 step 5: reset to the USIM's value after a verified AUTS. */
+  /**
+   * §6.3.5 step 2: would the next SQN this counter generates be accepted by the USIM?
+   * The home network knows only SQN_MS (the USIM's highest accepted value), not the
+   * rest of the array, so the lab models the test as: the next SEQ is above SEQ_MS
+   * (fresh at every IND) and no more than Δ above it (C.2.1). An age limit cannot
+   * refuse a value above SEQ_MS. This is the lab's reading of the selected profile
+   * (C.3.2), not every operator's policy.
+   */
+  wouldBeAccepted(sqnMs: Uint8Array): boolean {
+    const next = this.seqHe + 1n;
+    const top = splitSqn(sqnMs).seq;
+    return next > top && next - top <= DELTA;
+  }
+  /** §6.3.5 step 5: reset to the USIM's value after a verified AUTS (out-of-range branch only). */
   resetTo(sqnMs: Uint8Array): void {
     this.seqHe = splitSqn(sqnMs).seq;
   }

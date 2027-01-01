@@ -80,3 +80,49 @@ describe('exhibit scenarios', () => {
     }
   });
 });
+
+// Review of 2027-01-01, P1: TS 33.102 §6.3.5 has two branches. Expected values by hand from C.3.2:
+// SEQ_HE starts at 0, each vector adds 1, a jump adds Δ + 1 = 2^28 + 1.
+describe('review P1: resynchronisation branches (§6.3.5)', () => {
+  it('review P1: already in range — a replay’s AUTS leaves SEQ_HE alone, needs no MAC-S and retires old vectors', () => {
+    const lab = new SqnLab(null, seededBytes(30));
+    const a1 = lab.issue('A');
+    const a2 = lab.issue('A');
+    expect(lab.deliver(a1.id).result).toBe('accepted');
+    expect(lab.replay()).toMatchObject({ result: 'synch-failure', rule: 'not-fresh' });
+    const r = lab.resync();
+    expect(r.result).toBe('in-range-no-reset'); // next SEQ 3 > SEQ_MS 1, and 2 ≤ Δ
+    expect(r.checks.map((c) => c.key)).toEqual(['in-range']);
+    expect(lab.home.seqHe).toBe(2n);
+    expect(r.seqHeBefore).toBe('2');
+    expect(a2.used).toBe(true);
+    expect(lab.deliver(lab.issue('A').id).result).toBe('accepted');
+  });
+  it('review P1: in range, even a forged AUTS changes no counter (nothing is reset, so MAC-S is not consulted)', () => {
+    const lab = new SqnLab(null, seededBytes(31));
+    expect(lab.deliver(lab.issue('A').id).result).toBe('accepted');
+    lab.replay();
+    expect(lab.resync(true)).toMatchObject({ result: 'in-range-no-reset', action: 'resync-forged' });
+    expect(lab.home.seqHe).toBe(1n);
+  });
+  it('review P1: out of range — a forged AUTS is refused and changes nothing; the genuine one resets to SEQ_MS', () => {
+    const lab = new SqnLab(null, seededBytes(32));
+    expect(lab.deliver(lab.issue('A').id).result).toBe('accepted');
+    lab.jump();
+    const far = lab.issue('B');
+    const spare = lab.issue('B');
+    expect(lab.deliver(far.id)).toMatchObject({ result: 'synch-failure', rule: 'delta' });
+    const before = lab.home.seqHe;
+    expect(before).toBe(1n + 2n ** 28n + 1n + 2n);
+    const refused = lab.resync(true);
+    expect(refused.result).toBe('resync-refused');
+    expect(refused.checks.find((c) => c.key === 'mac-s')?.ok).toBe(false);
+    expect(lab.home.seqHe).toBe(before);
+    expect(spare.used).toBe(false); // no new batch, so nothing was retired
+    const ok = lab.resync();
+    expect(ok.result).toBe('resynchronised');
+    expect(lab.home.seqHe).toBe(1n);
+    expect(spare.used).toBe(true);
+    expect(lab.deliver(lab.issue('B').id).result).toBe('accepted');
+  });
+});

@@ -288,3 +288,25 @@ describe('Linking by AUTS (Borgaonkar et al. 2019)', () => {
     expect(() => inferLowBits([0n])).toThrow('δ_0 has bit 0 clear');
   });
 });
+
+// Review of 2027-01-01, P1 and P2: the in-range test at its edges, and lengths checked at the module boundary.
+describe('review P2: sequence-number boundaries', () => {
+  it('review P1: the home counter is in range exactly when SEQ_MS < SEQ_HE + 1 ≤ SEQ_MS + Δ', () => {
+    const ms = makeSqn(100n, 7);
+    expect(new HomeSqnCounter(100n + DELTA - 1n).wouldBeAccepted(ms)).toBe(true); // next − top = Δ
+    expect(new HomeSqnCounter(100n + DELTA).wouldBeAccepted(ms)).toBe(false); // Δ + 1
+    expect(new HomeSqnCounter(100n).wouldBeAccepted(ms)).toBe(true); // next = top + 1
+    expect(new HomeSqnCounter(99n).wouldBeAccepted(ms)).toBe(false); // next = top: not fresh
+    expect(new HomeSqnCounter(0n).wouldBeAccepted(ms)).toBe(false); // behind the USIM
+  });
+  it('review P2: FAIL-CLOSED: an IND outside 0–31, a SEQ outside 43 bits and an SQN that is not 6 bytes are refused', () => {
+    expect(() => makeSqn(1n, 32)).toThrow(RangeError);
+    expect(() => makeSqn(1n, -1)).toThrow(RangeError);
+    expect(() => makeSqn(-1n, 0)).toThrow(RangeError);
+    expect(() => makeSqn(2n ** 43n, 0)).toThrow(RangeError);
+    expect(toHex(makeSqn(2n ** 43n - 1n, 31))).toBe('ffffffffffff');
+    expect(() => splitSqn(new Uint8Array(5))).toThrow(RangeError);
+    expect(() => new UsimSqnArray().judge(new Uint8Array(7))).toThrow(RangeError);
+    expect(splitSqn(makeSqn(5n, 3))).toEqual({ seq: 5n, ind: 3 });
+  });
+});

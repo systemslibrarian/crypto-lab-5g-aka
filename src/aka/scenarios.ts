@@ -54,16 +54,18 @@ export interface IssuedVector {
 
 export interface SqnEvent {
   readonly n: number;
-  readonly action: 'deliver' | 'replay' | 'corrupt' | 'jump' | 'resync';
+  readonly action: 'deliver' | 'replay' | 'corrupt' | 'jump' | 'resync' | 'resync-forged';
   readonly vector: number | null;
   readonly rand: string | null;
   readonly autn: string | null;
-  readonly result: 'accepted' | 'mac-failure' | 'synch-failure' | 'jumped' | 'resynchronised' | 'resync-refused' | 'nothing-to-do';
+  readonly result: 'accepted' | 'mac-failure' | 'synch-failure' | 'jumped' | 'in-range-no-reset' | 'resynchronised' | 'resync-refused' | 'nothing-to-do';
   readonly rule: string | null;
   readonly auts: string | null;
   readonly text: string;
   readonly checks: CheckRow[];
   readonly seqHeAfter: string;
+  /** Resynchronisation events only: SEQ_HE when the home network read the AUTS. */
+  readonly seqHeBefore?: string;
   readonly sqnMsAfter: string;
 }
 
@@ -90,7 +92,7 @@ export class SqnLab {
     return v;
   }
 
-  private record(e: Omit<SqnEvent, 'n' | 'seqHeAfter' | 'sqnMsAfter'>): SqnEvent {
+  private record(e: Omit<SqnEvent, 'n' | 'seqHeAfter' | 'sqnMsAfter' | 'seqHeBefore'> & { seqHeBefore?: string }): SqnEvent {
     const ev: SqnEvent = { ...e, n: this.events.length + 1, seqHeAfter: this.home.seqHe.toString(), sqnMsAfter: toHex(this.usim.sqn.sqnMs()) };
     this.events.push(ev);
     return ev;
@@ -134,19 +136,40 @@ export class SqnLab {
     return this.record({ action: 'jump', vector: null, rand: null, autn: null, result: 'jumped', rule: null, auts: null, text: `The home network’s counter jumped by Δ + 1 = 2^28 + 1. Its next vectors are out of the USIM’s range.`, checks: [] });
   }
 
-  /** §6.3.5: read the last AUTS, verify MAC-S, reset SQN_HE to SQN_MS. */
-  resync(): SqnEvent {
-    if (!this.lastFailure) return this.record({ action: 'resync', vector: null, rand: null, autn: null, result: 'nothing-to-do', rule: null, auts: null, text: 'There is no synchronisation failure to recover from.', checks: [] });
-    const { rand, auts } = this.lastFailure;
+  /**
+   * §6.3.5, both branches. Step 1: recover SQN_MS from AUTS. Steps 2–3: if the
+   * counter's next SQN would already be accepted by the USIM, nothing is reset and
+   * MAC-S is not needed (step 6 sends vectors). Otherwise step 4 verifies MAC-S, and
+   * only a verified AUTS resets SEQ_HE to SEQ_MS (step 5); a refused AUTS changes
+   * nothing. Whenever a new batch is sent the serving network deletes the old
+   * vectors, so every unused vector is retired. `forged` flips one bit of MAC-S first.
+   */
+  resync(forged = false): SqnEvent {
+    const action = forged ? 'resync-forged' : 'resync';
+    if (!this.lastFailure) return this.record({ action, vector: null, rand: null, autn: null, result: 'nothing-to-do', rule: null, auts: null, text: 'There is no synchronisation failure to recover from.', checks: [] });
+    const { rand } = this.lastFailure;
+    const auts = Uint8Array.from(this.lastFailure.auts);
+    if (forged) auts[13] ^= 0x01;
     const r = homeReadsAuts(this.sub, rand, auts);
+    const before = this.home.seqHe;
+    const msSeq = splitSqn(r.sqnMs).seq;
+    if (this.home.wouldBeAccepted(r.sqnMs)) {
+      const checks: CheckRow[] = [
+        { key: 'in-range', ok: true, enforced: true, text: `SEQ_HE + 1 = ${before + 1n} is above SEQ_MS = ${msSeq} and within Δ: the USIM will accept the next vector (§6.3.5 steps 2–3)` },
+      ];
+      this.lastFailure = null;
+      for (const v of this.issued) if (!v.used) v.used = true; // the serving network deletes its old vectors
+      return this.record({ action, vector: null, rand: toHex(rand), autn: null, result: 'in-range-no-reset', rule: null, auts: toHex(auts), seqHeBefore: before.toString(), text: `SQN_MS = ${toHex(r.sqnMs)} recovered with f5*. The home counter is already in range, so SEQ_HE stays ${before} and MAC-S is not needed: nothing is reset. Unused vectors are discarded; the next one will be accepted.`, checks });
+    }
     const checks: CheckRow[] = [
+      { key: 'in-range', ok: false, enforced: true, text: `Out of range: SEQ_HE + 1 = ${before + 1n} is not within Δ above SEQ_MS = ${msSeq}, so the counter must be reset and AUTS is verified first (§6.3.5 steps 2–4)` },
       { key: 'mac-s', ok: r.macOk, enforced: true, text: r.macOk ? 'MAC-S = f1*_K(SQN_MS ‖ RAND ‖ 0x0000): the AUTS came from this USIM' : 'MAC-S does not verify: the counter is not reset' },
     ];
-    if (!r.macOk) return this.record({ action: 'resync', vector: null, rand: toHex(rand), autn: null, result: 'resync-refused', rule: null, auts: toHex(auts), text: 'The home network refused the AUTS.', checks });
+    if (!r.macOk) return this.record({ action, vector: null, rand: toHex(rand), autn: null, result: 'resync-refused', rule: null, auts: toHex(auts), seqHeBefore: before.toString(), text: `The home network refused the AUTS. SEQ_HE stays ${before}.`, checks });
     this.home.resetTo(r.sqnMs);
     this.lastFailure = null;
     for (const v of this.issued) if (!v.used) v.used = true; // §6.3.5: old vectors are deleted
-    return this.record({ action: 'resync', vector: null, rand: toHex(rand), autn: null, result: 'resynchronised', rule: null, auts: toHex(auts), text: `SQN_MS = ${toHex(r.sqnMs)} recovered with f5*; SEQ_HE reset to ${splitSqn(r.sqnMs).seq}. Unused vectors are discarded; the next one will be accepted.`, checks });
+    return this.record({ action, vector: null, rand: toHex(rand), autn: null, result: 'resynchronised', rule: null, auts: toHex(auts), seqHeBefore: before.toString(), text: `SQN_MS = ${toHex(r.sqnMs)} recovered with f5*; MAC-S verified; SEQ_HE reset from ${before} to ${msSeq}. Unused vectors are discarded; the next one will be accepted.`, checks });
   }
 
   snapshot(): { k: string; opc: string; amf: string; ageLimit: string | null; seqMs: string[]; issued: IssuedVector[]; events: SqnEvent[] } {

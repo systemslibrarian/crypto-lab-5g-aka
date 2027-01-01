@@ -180,6 +180,48 @@ export const MUTATIONS = [
     replace: '--text-dim: #4a525c;',
     owner: A11Y,
   },
+  {
+    id: 'M22', what: 'review P1: the in-range branch never taken (every resync verifies and resets)',
+    file: 'src/aka/scenarios.ts',
+    anchor: '    if (this.home.wouldBeAccepted(r.sqnMs)) {',
+    replace: '    if (false && this.home.wouldBeAccepted(r.sqnMs)) {',
+    owner: UNIT('review P1: already in range — a replay’s AUTS leaves SEQ_HE alone'),
+  },
+  {
+    id: 'M23', what: 'review P1: a refused AUTS still resets the counter',
+    file: 'src/aka/scenarios.ts',
+    anchor: '    if (!r.macOk) return this.record(',
+    replace: '    if (!r.macOk) this.home.resetTo(r.sqnMs);\n    if (!r.macOk) return this.record(',
+    owner: CLAIM('review P1: both resynchronisation branches'),
+  },
+  {
+    id: 'M24', what: 'review P1: the in-range test allows a jump of Δ + 1',
+    file: 'src/aka/sqn.ts',
+    anchor: '    return next > top && next - top <= DELTA;',
+    replace: '    return next > top && next - top <= DELTA + 1n;',
+    owner: UNIT('review P1: the home counter is in range exactly when'),
+  },
+  {
+    id: 'M25', what: 'review P1: a rejected run shows the stand-in key check as an actual check',
+    file: 'src/ui/snnPanel.ts',
+    anchor: '    const keyBlock = responseOk\n',
+    replace: '    const keyBlock = true\n',
+    owner: CLAIM('review P1: response verification is not key confirmation'),
+  },
+  {
+    id: 'M26', what: 'review P2: an IND of 32 accepted at the module boundary',
+    file: 'src/aka/sqn.ts',
+    anchor: "  if (!Number.isInteger(ind) || ind < 0 || ind >= ARRAY_SIZE) throw new RangeError('IND is 5 bits: 0 to 31.');",
+    replace: "  if (!Number.isInteger(ind) || ind < 0 || ind > ARRAY_SIZE) throw new RangeError('IND is 5 bits: 0 to 31.');",
+    owner: UNIT('review P2: FAIL-CLOSED: an IND outside 0–31'),
+  },
+  {
+    id: 'M27', what: 'review P2: the two-AMF and USIM/ME note dropped',
+    file: 'src/ui/flowPanel.ts',
+    anchor: "    h('div', { class: 'callout callout-info', id: 'fl-terms' },",
+    replace: "    h('div', { class: 'callout callout-info', id: 'fl-terms-gone', hidden: '' },",
+    owner: CLAIM('review P1 opener and P2'),
+  },
 ];
 
 // Vitest colours its summary even through a pipe, and the colour codes sit between

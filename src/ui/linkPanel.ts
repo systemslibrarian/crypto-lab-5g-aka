@@ -5,9 +5,9 @@ import { control, evidenceRetired, h, panelIntro, rawData, select, selectWrap, t
 import { bitStrip, spaced } from './fmt';
 
 const FORMATS: [FailureFormat, string][] = [
-  ['rel15', 'Rel-15: MAC failure or synchronisation failure, AUTS only with the second'],
-  ['merged', 'One failure message for both causes, always with AUTS (Arapinis et al.’s fix)'],
-  ['merged-f5ss', 'One failure message, AUTS concealed with f5** (the lab’s instantiation of TS 33.102 Annex J)'],
+  ['rel15', 'Release 15 formats: MAC failure or synchronisation failure, AUTS only with the second'],
+  ['merged', 'One failure message for both causes, always with AUTS (Arapinis et al.’s proposed fix, modelled here)'],
+  ['merged-f5ss', 'One failure message, AUTS concealed with f5** (the lab’s own instantiation of TS 33.102 Annex J, which is informative)'],
 ];
 
 export function renderLinkPanel(root: HTMLElement): void {
@@ -44,9 +44,10 @@ export function renderLinkPanel(root: HTMLElement): void {
             h('td', {}, toneChip(r.linked ? 'alarm' : 'ok', r.linked ? 'this is Ada' : 'not Ada', `lk-${r.phone}`)))))),
       ),
       h('p', { class: 'help' }, `The attacker’s rule: a visible synchronisation failure, or an XOR shorter than ${LINK_BITS} bits, means Ada.`),
+      h('p', { class: 'callout callout-caveat', id: 'lk-scope' }, h('strong', {}, 'Bounded to this model. '), 'Five simulated phones, one captured challenge and the counter steps you chose. The result says what this model shows for each format. It does not say which refusal format or concealment any live network or operator uses today, and a measured link here is not a measured advantage against a real network.'),
       adaLinked
         ? verdict('alarm', s.format === 'rel15' ? 'ADA LINKED — BY THE FAILURE CAUSE ALONE.' : bySame ? 'ADA LINKED — HER AUTS REPEATED EXACTLY: SQN_MS HAD NOT CHANGED.' : `ADA LINKED — HER TWO CONCEALED SQNs XOR TO A ${s.rows[0].xorBits}-BIT NUMBER; EVERY OTHER PHONE’S FILLS ~48 BITS.`)
-        : linkedNames.length === 0 ? verdict('pass', 'NOBODY LINKED — THE MASK CHANGED WITH SQN_MS, SO ADA’S XOR LOOKS LIKE EVERYONE ELSE’S.') : verdict('fail', `A WRONG PHONE LINKED: ${linkedNames.join(', ')}.`),
+        : linkedNames.length === 0 ? verdict('pass', 'NOBODY LINKED IN THIS MODEL — THE MASK CHANGED WITH SQN_MS, SO ADA’S XOR LOOKS LIKE EVERYONE ELSE’S. THIS IS THE LAB’S OWN f5** FOR THE INFORMATIVE ANNEX J, NOT A DEPLOYED FIX.') : verdict('fail', `A WRONG PHONE LINKED: ${linkedNames.join(', ')}.`),
       rawData('lk-raw', 'The five phones’ keys and refusals as data', s),
     );
     out.querySelector('.verdict')?.setAttribute('data-verdict', adaLinked ? 'linked' : linkedNames.length === 0 ? 'unlinked' : 'wrong');

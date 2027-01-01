@@ -168,8 +168,8 @@
         <aside class="cl-hero-why" aria-label="Why it matters">
           <span class="cl-hero-why-label">WHY IT MATTERS</span>
           <p class="cl-hero-why-text">
-            Every time a 5G phone attaches, this protocol decides whether the network may trust the phone and which
-            keys will encrypt its traffic. Its guarantees are narrower than they look: a phone that accepts a
+            When a 5G phone attaches with 5G AKA, one of the two primary authentication methods, this protocol
+            decides whether the network may trust the phone and which keys will protect its traffic. Its guarantees are narrower than they look: a phone that accepts a
             challenge has not checked who is asking, and a phone that refuses one can still be recognised.
           </p>
         </aside>
@@ -177,6 +177,16 @@
       <p class="challenge-callout">
         <a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a>
       </p>
+      <section class="scope-note minute-intro" id="minute-intro" aria-labelledby="minute-title">
+        <h2 id="minute-title">In one minute</h2>
+        <ul role="list">
+          <li><strong>Who shares the key.</strong> Your SIM (the USIM) and your home operator share one secret key, K. The network you are visiting never sees it.</li>
+          <li><strong>Why freshness.</strong> Every challenge carries a sequence number, so an old challenge replayed later is refused (exhibit 03).</li>
+          <li><strong>Why a network-bound answer.</strong> The challenge’s AUTN does not name the visiting network. The phone’s answer RES* and its key K_SEAF do, and someone else checks them later (exhibits 02 and 04).</li>
+          <li><strong>Why authenticated is not anonymous.</strong> A phone that refuses a replayed challenge can still be recognised by what it sends back (exhibit 05).</li>
+        </ul>
+        <p>5G AKA is one of the two primary authentication methods of TS 33.501; EAP-AKA′ is the other. How the phone conceals its identity first is in <a href="https://systemslibrarian.github.io/crypto-lab-iron-letter/">Iron Letter</a>, and the keys below K_AMF are in <a href="https://systemslibrarian.github.io/crypto-lab-air-stream/">Air Stream</a>. The exhibits then show every byte.</p>
+      </section>
       <nav class="tabs" aria-label="Exhibits">
         <div class="tab-list exhibit-strip" role="tablist" aria-label="5G AKA exhibits">
           <button class="tab-btn exhibit-strip-item" role="tab" id="tab-milenage" aria-selected="true" aria-controls="panel-milenage" data-panel="milenage"><span class="exhibit-strip-num" aria-hidden="true">01</span> MILENAGE</button>

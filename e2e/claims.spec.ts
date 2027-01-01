@@ -1,4 +1,5 @@
 import { createCipheriv, createHash, createHmac } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { boot } from './gate';
 
@@ -39,6 +40,68 @@ async function raw<T>(page: Page, id: string): Promise<T> {
 async function openTab(page: Page, name: RegExp): Promise<void> {
   await page.getByRole('tab', { name }).click();
   await expect(page.getByRole('tab', { name })).toHaveAttribute('aria-selected', 'true');
+}
+/**
+ * §6.3.5 re-judged outside the page: recover SQN_MS from the AUTS the home network read; if SEQ_HE + 1
+ * is above SEQ_MS and within Δ, nothing is reset; otherwise the counter is reset only when MAC-S verifies.
+ */
+function judgeResync(k: Buffer, opc: Buffer, last: { rand: Buffer; auts: Buffer }, e: { action: string; auts: string | null; seqHeAfter: string; seqHeBefore?: string }, prevSeqHe: bigint): string {
+  // SEQ_HE when the AUTS was read: never below the last event's value (vectors issued since only raise it).
+  const seqHeBefore = BigInt(e.seqHeBefore!);
+  expect(seqHeBefore >= prevSeqHe).toBe(true);
+  const sent = h(e.auts!);
+  if (e.action === 'resync-forged') {
+    expect(sent.subarray(0, 13).equals(last.auts.subarray(0, 13))).toBe(true);
+    expect(sent[13] ^ last.auts[13]).toBe(1);
+  } else expect(sent.equals(last.auts)).toBe(true);
+  const sqnMs = xor(sent.subarray(0, 6), milenage(k, opc, last.rand, Buffer.alloc(6), Buffer.alloc(2)).f5s);
+  const seqMs = sqnBig(sqnMs) >> 5n;
+  const next = seqHeBefore + 1n;
+  if (next > seqMs && next - seqMs <= 2n ** 28n) {
+    expect(BigInt(e.seqHeAfter)).toBe(seqHeBefore);
+    return 'in-range-no-reset';
+  }
+  const macOk = milenage(k, opc, last.rand, sqnMs, Buffer.alloc(2)).f1s.equals(sent.subarray(6));
+  expect(BigInt(e.seqHeAfter)).toBe(macOk ? seqMs : seqHeBefore);
+  return macOk ? 'resynchronised' : 'resync-refused';
+}
+type SqnEv = { action: string; rand: string | null; autn: string | null; result: string; rule: string | null; auts: string | null; seqHeAfter: string; seqHeBefore?: string };
+type SqnData = { k: string; opc: string; events: SqnEv[]; seqMs: string[]; issued: { id: number; used: boolean }[] };
+/** Every exhibit-03 event re-judged with this file's MILENAGE and the Annex C rules (C.2.1, C.2.2) and §6.3.5. */
+function rejudgeSqn(d: SqnData): { results: string[]; arr: bigint[] } {
+  const k = h(d.k), opc = h(d.opc);
+  const arr = new Array<bigint>(32).fill(0n);
+  const results: string[] = [];
+  let lastAuts: { rand: Buffer; auts: Buffer } | null = null;
+  let prevSeqHe = 0n;
+  for (const e of d.events) {
+    if (e.action === 'jump') { results.push('jumped'); prevSeqHe = BigInt(e.seqHeAfter); continue; }
+    if (e.action === 'resync' || e.action === 'resync-forged') {
+      if (!lastAuts) { results.push('nothing-to-do'); continue; }
+      results.push(judgeResync(k, opc, lastAuts, e, prevSeqHe));
+      if (e.result !== 'resync-refused') lastAuts = null;
+      prevSeqHe = BigInt(e.seqHeAfter);
+      continue;
+    }
+    const rand = h(e.rand!), autn = h(e.autn!);
+    const ak = milenage(k, opc, rand, Buffer.alloc(6), Buffer.alloc(2)).f5;
+    const sqn = xor(autn.subarray(0, 6), ak);
+    const m = milenage(k, opc, rand, sqn, autn.subarray(6, 8));
+    let r: string;
+    if (!m.f1.equals(autn.subarray(8))) r = 'mac-failure';
+    else {
+      const seq = sqnBig(sqn) >> 5n, ind = Number(sqnBig(sqn) & 31n);
+      const top = arr.reduce((x, y) => (y > x ? y : x), 0n);
+      if (seq - top > 2n ** 28n || seq <= arr[ind]) r = 'synch-failure';
+      else { arr[ind] = seq; r = 'accepted'; }
+    }
+    if (r === 'synch-failure') lastAuts = { rand, auts: h(e.auts!) };
+    results.push(r);
+    prevSeqHe = BigInt(e.seqHeAfter);
+  }
+  expect(results).toEqual(d.events.map((e) => e.result));
+  expect(d.seqMs.map(BigInt)).toEqual(arr);
+  return { results, arr };
 }
 const SNN_A = '5G:mnc001.mcc001.3gppnetwork.org';
 const SNN_B = '5G:mnc002.mcc001.3gppnetwork.org';
@@ -151,43 +214,109 @@ test.describe('displayed claims', () => {
     await page.locator('#sq-deliver').click();
     await expect(page.locator('#sq-out .verdict[data-verdict="accepted"]')).toBeVisible();
 
-    type Ev = { action: string; rand: string | null; autn: string | null; result: string; rule: string | null; auts: string | null; seqHeAfter: string };
-    type Data = { k: string; opc: string; events: Ev[]; seqMs: string[] };
-    const d = await raw<Data>(page, 'sq-raw');
-    const k = h(d.k), opc = h(d.opc);
-    const arr = new Array<bigint>(32).fill(0n);
-    const results: string[] = [];
-    let lastAuts: { rand: Buffer; auts: Buffer } | null = null;
-    for (const e of d.events) {
-      if (e.action === 'jump') { results.push('jumped'); continue; }
-      if (e.action === 'resync') {
-        const a = lastAuts!;
-        const f5s = milenage(k, opc, a.rand, Buffer.alloc(6), Buffer.alloc(2)).f5s;
-        const sqnMs = xor(a.auts.subarray(0, 6), f5s);
-        const macS = milenage(k, opc, a.rand, sqnMs, Buffer.alloc(2)).f1s;
-        expect(macS.toString('hex')).toBe(a.auts.subarray(6).toString('hex'));
-        expect(BigInt(e.seqHeAfter)).toBe(sqnBig(sqnMs) >> 5n);
-        results.push('resynchronised');
-        continue;
-      }
-      const rand = h(e.rand!), autn = h(e.autn!);
-      const ak = milenage(k, opc, rand, Buffer.alloc(6), Buffer.alloc(2)).f5;
-      const sqn = xor(autn.subarray(0, 6), ak);
-      const m = milenage(k, opc, rand, sqn, autn.subarray(6, 8));
-      let r: string;
-      if (!m.f1.equals(autn.subarray(8))) r = 'mac-failure';
-      else {
-        const seq = sqnBig(sqn) >> 5n, ind = Number(sqnBig(sqn) & 31n);
-        const top = arr.reduce((x, y) => (y > x ? y : x), 0n);
-        if (seq - top > 2n ** 28n || seq <= arr[ind]) r = 'synch-failure';
-        else { arr[ind] = seq; r = 'accepted'; }
-      }
-      if (r === 'synch-failure') lastAuts = { rand, auts: h(e.auts!) };
-      results.push(r);
-    }
+    const d = await raw<SqnData>(page, 'sq-raw');
+    const { results, arr } = rejudgeSqn(d);
     expect(results).toEqual(d.events.map((e) => e.result));
     expect(results).toEqual(['accepted', 'accepted', 'synch-failure', 'synch-failure', 'mac-failure', 'jumped', 'synch-failure', 'resynchronised', 'accepted']);
     expect(d.seqMs.map(BigInt)).toEqual(arr);
+  });
+
+  test('review P1: both resynchronisation branches — in range, no reset; out of range, a forged AUTS refused with the counter unchanged, then a verified reset', async ({ page }) => {
+    await boot(page, 'dark');
+    await openTab(page, /Sequence numbers/);
+    await page.locator('#sq-issue-a').click();
+    await page.locator('#sq-deliver').click();
+    await page.locator('#sq-issue-a').click(); // a second vector, left unused
+    await page.locator('#sq-replay').click();
+    await expect(page.locator('#sq-out .verdict[data-verdict="synch-failure"]')).toBeVisible();
+    await page.locator('#sq-resync').click();
+    const inRange = page.locator('#sq-out .verdict[data-verdict="in-range-no-reset"]');
+    await expect(inRange).toContainText('ALREADY IN RANGE — NO RESET');
+    await expect(inRange).toContainText('SEQ_HE stays 2');
+    await expect(page.locator('#sq-checks [data-check="mac-s"]')).toHaveCount(0);
+    await expect(page.locator('#sq-vector option')).toHaveCount(0); // the unused vector was retired
+    // Out of range: the home counter jumps, a far vector is refused beyond Δ.
+    await page.locator('#sq-jump').click();
+    await page.locator('#sq-issue-b').click();
+    await page.locator('#sq-deliver').click();
+    await expect(page.locator('#sq-out .verdict[data-verdict="synch-failure"]')).toContainText('beyond Δ');
+    await page.locator('#sq-resync-forged').click();
+    await expect(page.locator('#sq-out .verdict[data-verdict="resync-refused"]')).toContainText('nothing is reset');
+    await expect(page.locator('#sq-checks [data-check="mac-s"]')).toHaveAttribute('data-ok', 'false');
+    await page.locator('#sq-resync').click();
+    await expect(page.locator('#sq-out .verdict[data-verdict="resynchronised"]')).toContainText('OUT OF RANGE — VERIFIED RESET');
+    await page.locator('#sq-issue-b').click();
+    await page.locator('#sq-deliver').click();
+    await expect(page.locator('#sq-out .verdict[data-verdict="accepted"]')).toBeVisible();
+    const d = await raw<SqnData>(page, 'sq-raw');
+    const { results } = rejudgeSqn(d);
+    expect(results).toEqual(['accepted', 'synch-failure', 'in-range-no-reset', 'jumped', 'synch-failure', 'resync-refused', 'resynchronised', 'accepted']);
+    // The refused AUTS left the counter exactly where it was; the verified one reset it to SEQ_MS = 1.
+    const ev = (r: string) => d.events.find((e) => e.result === r)!;
+    expect(ev('resync-refused').seqHeAfter).toBe(ev('resync-refused').seqHeBefore);
+    expect(ev('resynchronised').seqHeAfter).toBe('1');
+    expect(BigInt(ev('resync-refused').seqHeBefore!)).toBe(2n + 2n ** 28n + 1n + 1n);
+    await expect(page.locator('#sq-profile')).toContainText('profile 2 (C.3.2');
+    await expect(page.locator('#sq-profile')).toContainText('one choice among those an operator may make');
+  });
+
+  test('review P1: response verification is not key confirmation — a rejected run shows only a hypothetical diagnostic; a verified run says NAS confirmation is not modelled', async ({ page }) => {
+    await boot(page, 'dark');
+    await openTab(page, /One authentication/);
+    await page.locator('#fl-all').click();
+    const fl = page.locator('#fl-out .verdict[data-verdict="authenticated"]');
+    await expect(fl).toContainText('AKA RESPONSE VERIFIED');
+    await expect(fl).toContainText('NAS KEY CONFIRMATION (THE SECURITY MODE COMMAND) IS NOT MODELLED');
+    await openTab(page, /The serving network name/);
+    // Matched networks: the response is verified and the stand-in key check is an actual check.
+    await page.locator('#sn-continue').click();
+    const ok = page.locator('#sn-later .verdict[data-verdict="response-verified"]');
+    await expect(ok).toContainText('AKA RESPONSE VERIFIED');
+    await expect(ok).toContainText('NAS KEY CONFIRMATION IS NOT MODELLED');
+    await expect(page.locator('#sn-key-checks [data-check="key-confirmation"]')).toHaveAttribute('data-ok', 'true');
+    await expect(page.locator('#sn-hypothetical')).toHaveCount(0);
+    // Mismatched: rejected at the SEAF; no actual key confirmation anywhere, only a labelled hypothesis.
+    await page.locator('#sn-requested').selectOption(SNN_B);
+    await page.locator('#sn-send').click();
+    await page.locator('#sn-continue').click();
+    const bad = page.locator('#sn-later .verdict[data-verdict="refused-later"]');
+    await expect(bad).toContainText('NO LATER PROTECTED MESSAGE IS SENT');
+    await expect(page.locator('[data-check="key-confirmation"]')).toHaveCount(0);
+    await expect(page.locator('#sn-key-checks')).toHaveCount(0);
+    const hyp = page.locator('#sn-hypothetical');
+    await expect(hyp).toHaveAttribute('data-hypothetical', 'true');
+    await expect(hyp).toContainText('Hypothetical diagnostic, not a message.');
+    await expect(hyp).toContainText('no key-confirmation message is sent');
+    expect((await page.locator('body').textContent()) ?? '').not.toContain('AUTHENTICATED —');
+  });
+
+  test('review P1 opener and P2: one of two primary methods, MILENAGE as the example set, two AMFs, the USIM/ME boundary, Annex J labelled, results bounded to the model', async ({ page }) => {
+    await boot(page, 'dark');
+    const intro = page.locator('#minute-intro');
+    await expect(intro).toBeVisible();
+    await expect(intro.locator('li')).toHaveCount(4);
+    await expect(intro).toContainText('5G AKA is one of the two primary authentication methods of TS 33.501; EAP-AKA′ is the other.');
+    await expect(intro.locator('a[href="https://systemslibrarian.github.io/crypto-lab-iron-letter/"]')).toHaveText('Iron Letter');
+    await expect(intro.locator('a[href="https://systemslibrarian.github.io/crypto-lab-air-stream/"]')).toHaveText('Air Stream');
+    await expect(page.locator('.cl-hero-why-text')).toContainText('one of the two primary authentication methods');
+    const readme = readFileSync('README.md', 'utf8');
+    expect(readme).not.toMatch(/Every 5G phone authenticates with 5G AKA/);
+    expect(readme).toContain('5G AKA is one of the two primary authentication methods defined for 5G systems');
+    expect(readme).toContain('here MILENAGE, the example algorithm set of TS 35.206');
+    await openTab(page, /One authentication/);
+    const terms = page.locator('#fl-terms');
+    await expect(terms.locator('dt')).toHaveText(['AMF in AUTN', 'AMF in the network', 'USIM and ME', 'Outside this run']);
+    await expect(terms).toContainText('The Authentication Management Field');
+    await expect(terms).toContainText('The Access and Mobility Management Function');
+    await expect(terms).toContainText('returns RES, CK and IK');
+    await expect(terms).toContainText('computes RES*, K_AUSF and K_SEAF');
+    await openTab(page, /Linked by a failure/);
+    await expect(page.locator('#lk-format option[value="merged-f5ss"]')).toContainText('the lab’s own instantiation of TS 33.102 Annex J, which is informative');
+    await page.locator('#lk-format').selectOption('merged-f5ss');
+    await page.locator('#lk-calls').selectOption('3');
+    await page.locator('#lk-run').click();
+    await expect(page.locator('#lk-out .verdict[data-verdict="unlinked"]')).toContainText('NOT A DEPLOYED FIX');
+    await expect(page.locator('#lk-scope')).toContainText('It does not say which refusal format or concealment any live network or operator uses today');
   });
 
   test('the negative claim: the phone accepts network B’s challenge in network A with every check green, and says so', async ({ page }) => {
@@ -223,7 +352,9 @@ test.describe('displayed claims', () => {
     await page.locator('#sn-continue').click();
     await expect(page.locator('#sn-later .verdict[data-verdict="refused-later"]')).toBeVisible();
     await expect(page.locator('#sn-later-checks [data-check="hres"]')).toHaveAttribute('data-ok', 'false');
-    await expect(page.locator('#sn-later-checks [data-check="key-confirmation"]')).toHaveAttribute('data-ok', 'false');
+    // A rejected run shows no actual key confirmation: only a hypothetical diagnostic (review P1).
+    await expect(page.locator('[data-check="key-confirmation"]')).toHaveCount(0);
+    await expect(page.locator('#sn-hypothetical')).toContainText('Had one been computed, a MAC under the network’s K_SEAF would fail under the phone’s K_SEAF');
   });
 
   test('the serving network name: a changed choice retires the result; re-selecting the same value does not', async ({ page }) => {

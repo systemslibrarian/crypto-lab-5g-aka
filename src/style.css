@@ -658,3 +658,6 @@ fieldset.controls legend { padding: 0 .4rem; font-weight: 600; }
 .scope-note p { margin: 0; color: var(--text-dim); }
 .steps .step { min-width: 0; }
 .steps .step code { overflow-wrap: anywhere; word-break: break-all; }
+
+/* Review of 2027-01-01 (P2): the one-minute introduction sits between the Challenge link and the exhibits. */
+.minute-intro { margin: 0 0 1.25rem; }

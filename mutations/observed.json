@@ -1,9 +1,9 @@
 {
-  "ranAt": "2027-01-01T15:33:49.271Z",
-  "baselineBundle": "db44844b4583694844c916eac6da4a0b",
+  "ranAt": "2027-01-01T19:44:20.177Z",
+  "baselineBundle": "2207e8a1d4fe004cf7186b62659db6fe",
   "restoredBundleMatches": true,
-  "killed": 21,
-  "total": 21,
+  "killed": 27,
+  "total": 27,
   "records": [
     {
       "id": "M01",
@@ -36,7 +36,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:47:3 › displayed claims › MILENAGE: every output re-derived with node:crypto AES for three test sets; a flipped key bit changes all seven (5.7s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:110:3 › displayed claims › MILENAGE: every output re-derived with node:crypto AES for three test sets; a flipped key bit changes all seven (5.5s)"
     },
     {
       "id": "M04",
@@ -58,7 +58,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:77:3 › displayed claims › one authentication: every KDF string rebuilt and every key recomputed with node:crypto; both sides agree; K_SEAF reaches the SEAF in step 12 (1.2s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:140:3 › displayed claims › one authentication: every KDF string rebuilt and every key recomputed with node:crypto; both sides agree; K_SEAF reaches the SEAF in step 12 (1.1s)"
     },
     {
       "id": "M06",
@@ -80,7 +80,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:77:3 › displayed claims › one authentication: every KDF string rebuilt and every key recomputed with node:crypto; both sides agree; K_SEAF reaches the SEAF in step 12 (1.3s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:140:3 › displayed claims › one authentication: every KDF string rebuilt and every key recomputed with node:crypto; both sides agree; K_SEAF reaches the SEAF in step 12 (1.3s)"
     },
     {
       "id": "M08",
@@ -91,7 +91,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "× FAIL-CLOSED: RES* altered in transit is refused by the SEAF and the AUSF, and no K_SEAF is released (V15.2.0) 23ms"
+      "evidence": "× FAIL-CLOSED: RES* altered in transit is refused by the SEAF and the AUSF, and no K_SEAF is released (V15.2.0) 19ms"
     },
     {
       "id": "M09",
@@ -102,7 +102,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:126:3 › displayed claims › sequence numbers: every event re-judged from the raw data with node:crypto MILENAGE and the Annex C rules (1.5s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:189:3 › displayed claims › sequence numbers: every event re-judged from the raw data with node:crypto MILENAGE and the Annex C rules (1.5s)"
     },
     {
       "id": "M10",
@@ -124,7 +124,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "× FAIL-CLOSED: a jump above Δ, and an old value under an age limit, are synchronisation failures 12ms"
+      "evidence": "× FAIL-CLOSED: a jump above Δ, and an old value under an age limit, are synchronisation failures 13ms"
     },
     {
       "id": "M12",
@@ -135,7 +135,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:241:3 › displayed claims › linked by a failure: every AUTS verifies under its phone’s key, every XOR is recomputed, and the rule names Ada alone (825ms)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:372:3 › displayed claims › linked by a failure: every AUTS verifies under its phone’s key, every XOR is recomputed, and the rule names Ada alone (658ms)"
     },
     {
       "id": "M13",
@@ -157,7 +157,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:241:3 › displayed claims › linked by a failure: every AUTS verifies under its phone’s key, every XOR is recomputed, and the rule names Ada alone (1.1s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:372:3 › displayed claims › linked by a failure: every AUTS verifies under its phone’s key, every XOR is recomputed, and the rule names Ada alone (1.2s)"
     },
     {
       "id": "M15",
@@ -168,7 +168,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:241:3 › displayed claims › linked by a failure: every AUTS verifies under its phone’s key, every XOR is recomputed, and the rule names Ada alone (899ms)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:372:3 › displayed claims › linked by a failure: every AUTS verifies under its phone’s key, every XOR is recomputed, and the rule names Ada alone (922ms)"
     },
     {
       "id": "M16",
@@ -179,7 +179,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:275:3 › displayed claims › the counter attack: Algorithm 1 redone from the published AUTS tokens gives X’s low bits and the number of calls (718ms)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:406:3 › displayed claims › the counter attack: Algorithm 1 redone from the published AUTS tokens gives X’s low bits and the number of calls (922ms)"
     },
     {
       "id": "M17",
@@ -190,7 +190,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:77:3 › displayed claims › one authentication: every KDF string rebuilt and every key recomputed with node:crypto; both sides agree; K_SEAF reaches the SEAF in step 12 (6.2s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:140:3 › displayed claims › one authentication: every KDF string rebuilt and every key recomputed with node:crypto; both sides agree; K_SEAF reaches the SEAF in step 12 (6.2s)"
     },
     {
       "id": "M18",
@@ -201,7 +201,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:47:3 › displayed claims › MILENAGE: every output re-derived with node:crypto AES for three test sets; a flipped key bit changes all seven (5.8s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:110:3 › displayed claims › MILENAGE: every output re-derived with node:crypto AES for three test sets; a flipped key bit changes all seven (5.6s)"
     },
     {
       "id": "M19",
@@ -212,7 +212,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:193:3 › displayed claims › the negative claim: the phone accepts network B’s challenge in network A with every check green, and says so (5.7s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:322:3 › displayed claims › the negative claim: the phone accepts network B’s challenge in network A with every check green, and says so (5.8s)"
     },
     {
       "id": "M20",
@@ -223,7 +223,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:193:3 › displayed claims › the negative claim: the phone accepts network B’s challenge in network A with every check green, and says so (5.8s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:322:3 › displayed claims › the negative claim: the phone accepts network B’s challenge in network A with every check green, and says so (5.8s)"
     },
     {
       "id": "M21",
@@ -234,7 +234,73 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [a11y] › e2e/a11y.spec.ts:25:3 › no WCAG A/AA violations in dark theme (2.7s)"
+      "evidence": "✘  1 [a11y] › e2e/a11y.spec.ts:25:3 › no WCAG A/AA violations in dark theme (2.3s)"
+    },
+    {
+      "id": "M22",
+      "what": "review P1: the in-range branch never taken (every resync verifies and resets)",
+      "file": "src/aka/scenarios.ts",
+      "owner": "npx vitest run -t \"review P1: already in range — a replay’s AUTS leaves SEQ_HE alone\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/aka/scenarios.test.ts > review P1: resynchronisation branches (§6.3.5) > review P1: already in range — a replay’s AUTS leaves SEQ_HE alone, needs no MAC-S and retires old vectors"
+    },
+    {
+      "id": "M23",
+      "what": "review P1: a refused AUTS still resets the counter",
+      "file": "src/aka/scenarios.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"review P1: both resynchronisation branches\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:224:3 › displayed claims › review P1: both resynchronisation branches — in range, no reset; out of range, a forged AUTS refused with the counter unchanged, then a verified reset (6.1s)"
+    },
+    {
+      "id": "M24",
+      "what": "review P1: the in-range test allows a jump of Δ + 1",
+      "file": "src/aka/sqn.ts",
+      "owner": "npx vitest run -t \"review P1: the home counter is in range exactly when\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "FAIL  src/aka/aka.test.ts > review P2: sequence-number boundaries > review P1: the home counter is in range exactly when SEQ_MS < SEQ_HE + 1 ≤ SEQ_MS + Δ"
+    },
+    {
+      "id": "M25",
+      "what": "review P1: a rejected run shows the stand-in key check as an actual check",
+      "file": "src/ui/snnPanel.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"review P1: response verification is not key confirmation\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:263:3 › displayed claims › review P1: response verification is not key confirmation — a rejected run shows only a hypothetical diagnostic; a verified run says NAS confirmation is not modelled (5.9s)"
+    },
+    {
+      "id": "M26",
+      "what": "review P2: an IND of 32 accepted at the module boundary",
+      "file": "src/aka/sqn.ts",
+      "owner": "npx vitest run -t \"review P2: FAIL-CLOSED: an IND outside 0–31\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "× review P2: FAIL-CLOSED: an IND outside 0–31, a SEQ outside 43 bits and an SQN that is not 6 bytes are refused 8ms"
+    },
+    {
+      "id": "M27",
+      "what": "review P2: the two-AMF and USIM/ME note dropped",
+      "file": "src/ui/flowPanel.ts",
+      "owner": "npx playwright test --project=claims --retries=0 -g \"review P1 opener and P2\"",
+      "ownerPassedUnmutated": true,
+      "bundleHashChanged": true,
+      "ownerFailedMutated": true,
+      "result": "KILLED",
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:293:3 › displayed claims › review P1 opener and P2: one of two primary methods, MILENAGE as the example set, two AMFs, the USIM/ME boundary, Annex J labelled, results bounded to the model (6.1s)"
     }
   ]
 }

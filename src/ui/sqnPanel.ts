@@ -10,8 +10,9 @@ const VERDICT: Record<SqnEvent['result'], { state: 'pass' | 'fail' | 'alarm'; te
   'mac-failure': { state: 'pass', text: () => 'REFUSED: MAC FAILURE — the altered challenge fails f1; the USIM sends only the cause.' },
   'synch-failure': { state: 'pass', text: (e) => `REFUSED: SYNCHRONISATION FAILURE (${e.rule === 'delta' ? 'beyond Δ' : e.rule === 'age' ? 'older than the age limit' : 'not fresh'}) — the USIM sends AUTS.` },
   jumped: { state: 'alarm', text: () => 'THE HOME COUNTER JUMPED PAST Δ — its next vectors will be refused until it resynchronises.' },
-  resynchronised: { state: 'pass', text: () => 'RESYNCHRONISED — MAC-S verified; the home counter now continues from the USIM’s SQN_MS.' },
-  'resync-refused': { state: 'fail', text: () => 'AUTS REFUSED — MAC-S does not verify; the counter is not reset.' },
+  'in-range-no-reset': { state: 'pass', text: (e) => `ALREADY IN RANGE — NO RESET: the home counter’s next SQN will be accepted, so SEQ_HE stays ${e.seqHeAfter} and MAC-S is not needed. Old vectors are retired.` },
+  resynchronised: { state: 'pass', text: (e) => `OUT OF RANGE — VERIFIED RESET: MAC-S verified, and SEQ_HE now continues from the USIM’s SQN_MS (SEQ ${e.seqHeAfter}). Old vectors are retired.` },
+  'resync-refused': { state: 'fail', text: (e) => `AUTS REFUSED — out of range and MAC-S does not verify: nothing is reset, SEQ_HE stays ${e.seqHeAfter}.` },
   'nothing-to-do': { state: 'fail', text: (e) => `NOTHING DONE — ${e.text}` },
 };
 
@@ -26,6 +27,7 @@ export function renderSqnPanel(root: HTMLElement): void {
   const replay = h('button', { type: 'button', class: 'btn btn-ghost', id: 'sq-replay' }, 'Replay the last accepted vector');
   const jump = h('button', { type: 'button', class: 'btn btn-ghost', id: 'sq-jump' }, 'Home counter jumps past Δ');
   const resync = h('button', { type: 'button', class: 'btn btn-ghost', id: 'sq-resync' }, 'Resynchronise from the last AUTS');
+  const forged = h('button', { type: 'button', class: 'btn btn-ghost', id: 'sq-resync-forged' }, 'Resynchronise with a forged AUTS (one MAC-S bit flipped)');
   const reset = h('button', { type: 'button', class: 'btn btn-ghost', id: 'sq-reset' }, 'Start again');
   const out = h('div', { id: 'sq-out', 'aria-live': 'polite' });
 
@@ -63,6 +65,7 @@ export function renderSqnPanel(root: HTMLElement): void {
   replay.addEventListener('click', () => render(lab.replay()));
   jump.addEventListener('click', () => render(lab.jump()));
   resync.addEventListener('click', () => render(lab.resync()));
+  forged.addEventListener('click', () => render(lab.resync(true)));
   const restart = (): void => {
     lab = new SqnLab(age.checked ? 3n : null);
     render(null);
@@ -79,9 +82,12 @@ export function renderSqnPanel(root: HTMLElement): void {
       h('div', { class: 'action-row' }, issueA, issueB),
       control('sq-vector', 'An issued, unused vector', selectWrap(vecSel)),
       h('div', { class: 'action-row' }, deliver, corrupt),
-      h('div', { class: 'action-row' }, replay, jump, resync, reset),
+      h('div', { class: 'action-row' }, replay, jump, resync, forged, reset),
       h('div', { class: 'check-control' }, age, h('label', { for: 'sq-age' }, 'Apply an age limit L = 3 (starts again)'))),
     out,
+    h('p', { class: 'callout callout-info', id: 'sq-profile' },
+      h('strong', {}, 'The modelled profile. '),
+      'This is TS 33.102 Annex C’s profile 2 (C.3.2: no time-based SEQ, a = 32, Δ = 2^28, an optional age limit), one choice among those an operator may make. Resynchronisation follows §6.3.5’s two branches. If the home counter’s next SQN would already be accepted, nothing is reset and MAC-S is not needed. Otherwise MAC-S must verify before SEQ_HE is reset, and a refused AUTS changes nothing. The home network sees only SQN_MS, so the lab’s in-range test is “above SEQ_MS and within Δ”. After either branch the serving network deletes its unused vectors.'),
     threatModel({
       attacker: 'Whoever replays a recorded challenge, or alters one.',
       access: 'The radio link.',
