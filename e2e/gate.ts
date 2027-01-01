@@ -697,6 +697,25 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await expect(page.locator('#sq-out .verdict[data-verdict="resynchronised"]')).toHaveCount(1);
   await page.locator('#sq-log > summary').click();
   await scanAt('Sqn: resynchronised, the log opened');
+  // §6.3.5's other two outcomes (review P1): in range, no reset; a forged AUTS refused.
+  await page.locator('#sq-reset').click();
+  await expect(page.locator('#sq-out .verdict')).toHaveCount(0);
+  await page.locator('#sq-issue-a').click();
+  await page.locator('#sq-deliver').click();
+  await page.locator('#sq-issue-a').click();
+  await page.locator('#sq-replay').click();
+  await expect(page.locator('#sq-out .verdict[data-verdict="synch-failure"]')).toHaveCount(1);
+  await page.locator('#sq-resync').click();
+  await expect(page.locator('#sq-out .verdict[data-verdict="in-range-no-reset"]')).toHaveCount(1);
+  await scanAt('Sqn: already in range, no reset');
+  await page.locator('#sq-jump').click();
+  await page.locator('#sq-issue-b').click();
+  await page.locator('#sq-deliver').click();
+  await expect(page.locator('#sq-out .verdict[data-verdict="synch-failure"]')).toHaveCount(1);
+  await page.locator('#sq-resync-forged').click();
+  await expect(page.locator('#sq-out .verdict[data-verdict="resync-refused"]')).toHaveCount(1);
+  await expect(page.locator('#sq-checks [data-check="mac-s"][data-ok="false"]')).toHaveCount(1);
+  await scanAt('Sqn: a forged AUTS refused, nothing reset');
 
   // ── The serving network name ────────────────────────────────────────────
   await openTab(page, /The serving network name/, '#panel-snn');
