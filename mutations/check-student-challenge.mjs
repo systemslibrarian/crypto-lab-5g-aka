@@ -57,7 +57,7 @@ const mutations = [
   ["the idle target makes a call", [[CHALLENGE, "const calls = ex.idle ? 0 : 1 + (bytes[87] % 16);", "const calls = ex.idle ? 1 : 1 + (bytes[87] % 16);"]]],
   ["merged exercise shows the cause", [[CHALLENGE, "merged: { format: 'merged', idle: false,", "merged: { format: 'rel15', idle: false,"]]],
   ["replay limit off by one", [[CHALLENGE, "if (replays >= MAX_REPLAYS) throw", "if (replays >= MAX_REPLAYS + 1) throw"]]],
-  ["replay accepts arguments", [[CHALLENGE, "          if (!noArgs(argument)) throw new TypeError(NO_ARGS_MESSAGE);\n          if (replays", "          if (replays"]]],
+  ["replay accepts arguments", [[CHALLENGE, "          if (!noArgs(argument)) throw new TypeError(NO_ARGS_MESSAGE);\n          if (replays", "          if (!noArgs(argument) && argument === 'never') throw new TypeError(NO_ARGS_MESSAGE);\n          if (replays"]]],
   ["answer 2 accepted", [[CHALLENGE, "if (raw !== 0 && raw !== 1) return fail(", "if (raw !== 0 && raw !== 1 && raw !== 2) return fail("]]],
   ["forgotten sticky failure", [[CHALLENGE, "    if (failure) throw failure;\n    if (closed)", "    if (closed)"]]],
   ["secrets not from crypto randomness", [[CHALLENGE, "const bytes = platform.randomBytes(GAME_BYTES);", "const bytes = platform.randomBytes(GAME_BYTES + 1).slice(0, GAME_BYTES);"]]],

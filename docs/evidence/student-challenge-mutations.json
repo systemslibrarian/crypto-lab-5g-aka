@@ -1,0 +1,283 @@
+{
+  "recordedAt": "2027-01-01T14:58:27.298Z",
+  "baselinePassed": 6,
+  "baselineBuildPassed": true,
+  "baselineBundle": {
+    "file": "challenge-kit-BO-9ATzb.js index-DRzdydgO.js runtime-B3RObi5H.js student-challenge-BU_JkWD4.js",
+    "sha256": "abc8f3be66c469eefb62b1266dc9c32e6914f474c086703b103ac92a114a3abc"
+  },
+  "validationCommand": "npm run build",
+  "sources": {
+    "src/challenge/link-game.ts": "ae3b7aea9f32ce96067a540ac2512b5c52d770c588c6d633f5d6a0e304cdcdda"
+  },
+  "testsSha256": {
+    "src/challenge/link-game.test.ts": "9da5d7ce22b887f80bff7c87c65c78ee01334ff232060d924755e231af999c26",
+    "src/challenge/fixtures.test.ts": "2f37e07d413301c71c86228217f8477c52c52a89f450432a7221e111b7ff601e"
+  },
+  "runnerSha256": "f99ee4617bebe58cfb9bdcdc03eb9806d05ac217591a9e698e778b62ebd6fe4e",
+  "sharedRunner": {
+    "resolved": "git+https://github.com/systemslibrarian/crypto-lab-hidden-bit.git#b70969fc88ded0ca8c983a9d1874f720072fbbd8",
+    "integrity": "sha512-5S1yDr3Xif6/Ps52uUXmHxkPPZN7HIDRRDOT/iXcAAL0mqEoVEHqjWgyUPlIXJ76ZjORxd5aqcA3pzFp/V/Ozg=="
+  },
+  "mutations": [
+    {
+      "name": "inverted scorer",
+      "owner": "The linking Challenge the worked program wins as predicted over 24 tapes: rel15, merged and f5ss-idle always; f5ss exactly when the phone is not the target",
+      "failureMessages": [
+        "AssertionError: rel15 1: expected false to be true // Object.is equality\n    at /tmp/5g-aka-challenge-mutations-JVNcpG/src/challenge/link-game.test.ts:18:127\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-5g-aka/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+      ],
+      "otherFailures": [
+        "shared browser/Python fixtures cases.json: 16 real games, the views each program saw, its answer and the outcome",
+        "The linking Challenge the control — the failure cause alone — wins rel15 always and elsewhere only when the phone is not the target"
+      ],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-BO-9ATzb.js index-DS-Ye-gd.js runtime-B3RObi5H.js student-challenge-CsgvPtjC.js",
+        "sha256": "a9674904c8a7f8929b11ed368a26378aacb29eef963344a00a05bd87865b17c1"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/link-game.ts": "78b53bb1270fb6462fd7d95807b7fe8cc5761b2900fcb3c20170a041da701ece"
+      },
+      "killed": true
+    },
+    {
+      "name": "hidden bit always 0",
+      "owner": "The linking Challenge the worked program wins as predicted over 24 tapes: rel15, merged and f5ss-idle always; f5ss exactly when the phone is not the target",
+      "failureMessages": [
+        "AssertionError: expected [ +0 ] to deeply equal [ +0, 1 ]\n    at /tmp/5g-aka-challenge-mutations-JVNcpG/src/challenge/link-game.test.ts:23:30\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-5g-aka/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+      ],
+      "otherFailures": [
+        "shared browser/Python fixtures cases.json: 16 real games, the views each program saw, its answer and the outcome"
+      ],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-BO-9ATzb.js index-DEA0gwJw.js runtime-B3RObi5H.js student-challenge-C1p1MUKw.js",
+        "sha256": "5eed519e7a4d24a4bd00b0591536f9e5b1b0d0ddb7a37d6b8de1a802a2593dbe"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/link-game.ts": "3580c722d46df8c0dde5871af555e244bd541b69e76356a3223bb8b4bbf7efcc"
+      },
+      "killed": true
+    },
+    {
+      "name": "the phone is always the target",
+      "owner": "The linking Challenge the worked program wins as predicted over 24 tapes: rel15, merged and f5ss-idle always; f5ss exactly when the phone is not the target",
+      "failureMessages": [
+        "AssertionError: rel15 3: expected false to be true // Object.is equality\n    at /tmp/5g-aka-challenge-mutations-JVNcpG/src/challenge/link-game.test.ts:18:127\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-5g-aka/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+      ],
+      "otherFailures": [
+        "shared browser/Python fixtures cases.json: 16 real games, the views each program saw, its answer and the outcome",
+        "The linking Challenge the control — the failure cause alone — wins rel15 always and elsewhere only when the phone is not the target",
+        "The linking Challenge the views: Rel-15 shows the cause and sends AUTS only with a synchronisation failure; the merged formats always send AUTS under one cause"
+      ],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-BO-9ATzb.js index-BC6fiRco.js runtime-B3RObi5H.js student-challenge-1B14e7gq.js",
+        "sha256": "34153012d8fd7b619b93aab2c309ec08b75b24b9bb7d858443ca1b969b17121f"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/link-game.ts": "7293ead80aadfb184c09bc05f6dd12c77039c455522dd37583bd00af23cd46fa"
+      },
+      "killed": true
+    },
+    {
+      "name": "the recorded refusal loses its AUTS",
+      "owner": "The linking Challenge the worked program wins as predicted over 24 tapes: rel15, merged and f5ss-idle always; f5ss exactly when the phone is not the target",
+      "failureMessages": [
+        "AssertionError: merged 1: expected false to be true // Object.is equality\n    at /tmp/5g-aka-challenge-mutations-JVNcpG/src/challenge/link-game.test.ts:18:127\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-5g-aka/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+      ],
+      "otherFailures": [
+        "shared browser/Python fixtures cases.json: 16 real games, the views each program saw, its answer and the outcome"
+      ],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-BO-9ATzb.js index-B1SHhLz0.js runtime-B3RObi5H.js student-challenge-BrIBfbod.js",
+        "sha256": "03ab98bf117117b4e01cd92e3b1c60e8c2b41ee0ed67488d1b3b0b8a2b7590b8"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/link-game.ts": "aa11d8f28ad5d25afdcc090bf0c76b10699bb83815b4199c2c30d3912a3c6d03"
+      },
+      "killed": true
+    },
+    {
+      "name": "f5ss exercise without f5**",
+      "owner": "The linking Challenge the worked program wins as predicted over 24 tapes: rel15, merged and f5ss-idle always; f5ss exactly when the phone is not the target",
+      "failureMessages": [
+        "AssertionError: f5ss 1: expected true to be false // Object.is equality\n    at /tmp/5g-aka-challenge-mutations-JVNcpG/src/challenge/link-game.test.ts:21:37\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-5g-aka/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+      ],
+      "otherFailures": [
+        "shared browser/Python fixtures cases.json: 16 real games, the views each program saw, its answer and the outcome"
+      ],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-BO-9ATzb.js index-0SA0CF1o.js runtime-B3RObi5H.js student-challenge-Bh4D_rkk.js",
+        "sha256": "546863427a00b00a645ee3d37e81c304ad9324005c6984d98e1c5eab1e5317e5"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/link-game.ts": "a5266629aec8857eb0efcf982ca848427866f1d9afd9006df53a87afc2f7e354"
+      },
+      "killed": true
+    },
+    {
+      "name": "the idle target makes a call",
+      "owner": "The linking Challenge the worked program wins as predicted over 24 tapes: rel15, merged and f5ss-idle always; f5ss exactly when the phone is not the target",
+      "failureMessages": [
+        "AssertionError: f5ss-idle 1: expected false to be true // Object.is equality\n    at /tmp/5g-aka-challenge-mutations-JVNcpG/src/challenge/link-game.test.ts:18:127\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-5g-aka/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+      ],
+      "otherFailures": [
+        "shared browser/Python fixtures cases.json: 16 real games, the views each program saw, its answer and the outcome",
+        "The linking Challenge the views: Rel-15 shows the cause and sends AUTS only with a synchronisation failure; the merged formats always send AUTS under one cause"
+      ],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-BO-9ATzb.js index-CGoDUa8j.js runtime-B3RObi5H.js student-challenge-Dd4CosgK.js",
+        "sha256": "ea43b6c5a408448b60d590a845ef7b79cf148553769e6a5ced283b36fa85fffe"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/link-game.ts": "bdf55f7fe2d4bc85a282c00ea8f8ae5d7d691d8637eda64df39605a9e7b07cbf"
+      },
+      "killed": true
+    },
+    {
+      "name": "merged exercise shows the cause",
+      "owner": "The linking Challenge the views: Rel-15 shows the cause and sends AUTS only with a synchronisation failure; the merged formats always send AUTS under one cause",
+      "failureMessages": [
+        "AssertionError: expected 'synch-failure' to be 'auth-failure' // Object.is equality\n    at /tmp/5g-aka-challenge-mutations-JVNcpG/src/challenge/link-game.test.ts:46:23\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-5g-aka/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+      ],
+      "otherFailures": [
+        "shared browser/Python fixtures cases.json: 16 real games, the views each program saw, its answer and the outcome",
+        "The linking Challenge the control — the failure cause alone — wins rel15 always and elsewhere only when the phone is not the target"
+      ],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-BO-9ATzb.js index-GH-P5zwe.js runtime-B3RObi5H.js student-challenge-Chku70wo.js",
+        "sha256": "67f462d5534251d2060bd177d9bbf3493de21b1cd95a9f4fbdec6250ae113ad6"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/link-game.ts": "968a36b90fbc15b9b7b4e764d290ff7e323f7acd3499ac23b1fb6cbed36a9b14"
+      },
+      "killed": true
+    },
+    {
+      "name": "replay limit off by one",
+      "owner": "The linking Challenge fails closed: arguments, call limits, a bad answer, sticky failure, a closed game",
+      "failureMessages": [
+        "Error: promise resolved \"{ cause: 'auth-failure', …(1) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-5g-aka/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-5g-aka/node_modules/chai/index.js:1607:27)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-5g-aka/node_modules/chai/index.js:1696:22)\n    at /tmp/5g-aka-challenge-mutations-JVNcpG/src/challenge/link-game.test.ts:65:42\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n "
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-BO-9ATzb.js index-SgRTEdm3.js runtime-B3RObi5H.js student-challenge-CYhfKwF4.js",
+        "sha256": "ac82d15b04649718c1a8e50ee69ddd8fd754dd8e41a611774b7911eecea01ada"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/link-game.ts": "166c01bf8f29f07f6f0add9a2e9aa53b7de97b5633d8b8c49e98e3731305991b"
+      },
+      "killed": true
+    },
+    {
+      "name": "replay accepts arguments",
+      "owner": "The linking Challenge fails closed: arguments, call limits, a bad answer, sticky failure, a closed game",
+      "failureMessages": [
+        "Error: promise resolved \"{ cause: 'auth-failure', …(1) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-5g-aka/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-5g-aka/node_modules/chai/index.js:1607:27)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-5g-aka/node_modules/chai/index.js:1696:22)\n    at /tmp/5g-aka-challenge-mutations-JVNcpG/src/challenge/link-game.test.ts:60:42\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-BO-9ATzb.js index-Cfwf0Une.js runtime-B3RObi5H.js student-challenge-C3IgkVRG.js",
+        "sha256": "c0a5bf1990eabe5ced025ba7e2dbaaed6770d67a6a8a79c73530cde6fb1a5e07"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/link-game.ts": "542483c5cf00fe964e8c19c074aad26bde6275a35157e2e5eeca53e6320a1562"
+      },
+      "killed": true
+    },
+    {
+      "name": "answer 2 accepted",
+      "owner": "The linking Challenge fails closed: arguments, call limits, a bad answer, sticky failure, a closed game",
+      "failureMessages": [
+        "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///home/claude/crypto-lab-5g-aka/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2004:114)\n    at Proxy.<anonymous> (file:///home/claude/crypto-lab-5g-aka/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:1659:14)\n    at Proxy.methodWrapper (file:///home/claude/crypto-lab-5g-aka/node_modules/chai/index.js:1737:25)\n    at /tmp/5g-aka-challenge-mutations-JVNcpG/src/challenge/link-game.test.ts:72:40\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/clau"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-BO-9ATzb.js index-CcVkgVOF.js runtime-B3RObi5H.js student-challenge-DYQJzxyG.js",
+        "sha256": "8effd5a52e52e99c77a163d83b3506fc00208aa774c68276c1b5f56cb1336edd"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/link-game.ts": "6ca452c982a049c2410dedd859b36acf1af0e9e8916ab5ec0328ce14bdf8b1a9"
+      },
+      "killed": true
+    },
+    {
+      "name": "forgotten sticky failure",
+      "owner": "The linking Challenge fails closed: arguments, call limits, a bad answer, sticky failure, a closed game",
+      "failureMessages": [
+        "Error: promise resolved \"{ …(3) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-5g-aka/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-5g-aka/node_modules/chai/index.js:1607:27)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-5g-aka/node_modules/chai/index.js:1696:22)\n    at /tmp/5g-aka-challenge-mutations-JVNcpG/src/challenge/link-game.test.ts:61:43\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///hom"
+      ],
+      "otherFailures": [],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-BO-9ATzb.js index-3CQi4X42.js runtime-B3RObi5H.js student-challenge-B6FixFAj.js",
+        "sha256": "ea31e0f42a9b1d2bb717d32ec3c6fb0cf15d862221cbc97df7c80d798a9e5c3d"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/link-game.ts": "253d3c03dbdeab0bfa041863b0214a75ffd5b6a29159f6aebcf60ddcbfbbed8f"
+      },
+      "killed": true
+    },
+    {
+      "name": "secrets not from crypto randomness",
+      "owner": "The linking Challenge draws exactly 88 random bytes in one call, and refuses a bad random source or an unknown exercise",
+      "failureMessages": [
+        "AssertionError: expected 89 to be 88 // Object.is equality\n    at Object.randomBytes (/tmp/5g-aka-challenge-mutations-JVNcpG/src/challenge/link-game.test.ts:82:78)\n    at createLinkGame (/tmp/5g-aka-challenge-mutations-JVNcpG/src/challenge/link-game.ts:75:26)\n    at /tmp/5g-aka-challenge-mutations-JVNcpG/src/challenge/link-game.test.ts:82:11\n    at file:///home/claude/crypto-lab-5g-aka/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/crypto-lab-5g-aka/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/claude/crypto-lab-5g-aka/node_modu"
+      ],
+      "otherFailures": [
+        "The linking Challenge the worked program wins as predicted over 24 tapes: rel15, merged and f5ss-idle always; f5ss exactly when the phone is not the target",
+        "The linking Challenge the control — the failure cause alone — wins rel15 always and elsewhere only when the phone is not the target",
+        "The linking Challenge the views: Rel-15 shows the cause and sends AUTS only with a synchronisation failure; the merged formats always send AUTS under one cause",
+        "The linking Challenge fails closed: arguments, call limits, a bad answer, sticky failure, a closed game"
+      ],
+      "typecheckPassed": true,
+      "buildPassed": true,
+      "productionBundle": {
+        "file": "challenge-kit-BO-9ATzb.js index-NDKLAWyX.js runtime-B3RObi5H.js student-challenge-BnDbNspe.js",
+        "sha256": "92e911d44f54cd84e8943e7694330df5d5e83476b6cbbbdf3984fd5b6915f9ca"
+      },
+      "productionBundleChanged": true,
+      "mutatedSha256": {
+        "src/challenge/link-game.ts": "e0fe1dcf66415d5830d9b08ae1f01727886b8283f89bd6322ee30bc66531fdaf"
+      },
+      "killed": true
+    }
+  ],
+  "restoredPassed": 6,
+  "restoredBundle": {
+    "file": "challenge-kit-BO-9ATzb.js index-DRzdydgO.js runtime-B3RObi5H.js student-challenge-BU_JkWD4.js",
+    "sha256": "abc8f3be66c469eefb62b1266dc9c32e6914f474c086703b103ac92a114a3abc"
+  },
+  "restored": true,
+  "allKilled": true
+}
